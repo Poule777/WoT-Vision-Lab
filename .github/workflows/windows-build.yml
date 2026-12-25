@@ -1,0 +1,47 @@
+name: Windows build (review only)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: '0.14.1'
+      - name: Check manual-only catalog and model tests
+        shell: pwsh
+        run: |
+          node test/model.cjs
+          python -c "from pathlib import Path; s=Path('app/catalog.js').read_text(); assert 'const catalog = []' in s; assert len(s)<1000"
+      - name: Download pinned WebView2 SDK
+        shell: pwsh
+        run: |
+          $url = 'https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2/1.0.3650.58'
+          Invoke-WebRequest -Uri $url -OutFile webview2.nupkg
+      - name: Compile Windows x64 package
+        shell: pwsh
+        run: python build.py dist webview2.nupkg
+      - name: Compute SHA256
+        shell: pwsh
+        run: |
+          Get-FileHash dist/WoTVisionLab-1.3-win64.zip -Algorithm SHA256 | Format-List | Out-File dist/SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WoT-Vision-Lab-Windows-review
+          path: |
+            dist/WoTVisionLab-1.3-win64.zip
+            dist/WoTVisionLab-1.3-source.zip
+            dist/SHA256.txt
+          retention-days: 14
