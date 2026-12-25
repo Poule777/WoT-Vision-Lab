@@ -66,3 +66,12 @@ The four files parse successfully as fonts. Their font name tables contain famil
 - **Packaging:** uploaded source ZIP contains the full notice files and LICENSE; GitHub Actions workflow is in the repository but not included in this source ZIP.
 
 **Remaining before GO:** establish upstream binary/icon correspondence or document acceptable replacement provenance; verify exact SDK package terms; assess formula/text originality and non-affiliation claims; complete final release-candidate hashes and explicit maintainer approval. Keep PR Draft.
+
+## Independent upstream version cross-check (2026-12-25)
+
+- Google Fonts' **Golos Text** upstream README explicitly identifies **version 2.004 (2022-12-08)** and OFL 1.1: https://github.com/googlefonts/golos-text . This **matches the internal version** reported by both bundled Golos WOFF2 files.
+- Fontsource's **Exo 2** provenance page identifies the upstream normal variable TTF as **version 2.010** and OFL 1.1: https://fontsource.org/fonts/exo-2/about . This **matches the internal version** reported by both bundled Exo WOFF2 files.
+- Fontsource supplies Cyrillic/Latin subset WOFF2 files for these families, but the exact files bundled here have **not been byte-compared to a pinned Fontsource package**. Matching version strings and file naming are evidence of plausible origin, not a cryptographic match.
+- The local source ZIP was scanned for third-party URL/brand references. The notable references occur in `app/model.js`, `app/tools.js`, `app/ui.js`, technical documentation and readmes; this scan does **not** establish that any code or wording is copied. It identifies the files requiring a human comparison with the cited iyouxin material.
+
+**Refined status:** font **license family and version consistency confirmed**; font **binary provenance remains open**. No release clearance implied.
