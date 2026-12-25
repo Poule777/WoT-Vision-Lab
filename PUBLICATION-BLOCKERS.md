@@ -1,6 +1,6 @@
 # Publication gate — 2026-12-25
 
-**Decision: HOLD public Release and merge.** Build and 70/70 SVG provenance are validated, but ICO origin, formula/text rights, security coverage and final approval remain outstanding. See `RELEASE-READINESS.md`.
+**Decision: HOLD public Release and merge.** Current Windows build, 70/70 SVG provenance, final downloaded ZIP integrity and the owner-run targeted XSS smoke test are validated, but ICO origin, formula/text rights, comprehensive security coverage, legal review and final approval remain outstanding. See `RELEASE-READINESS.md`.
 
 ## Completed
 
@@ -27,7 +27,9 @@
 - [ ] **Formula/text review PARTIAL:** audited `app/model.js`, relevant `app/tools.js` UI text, `docs/TECHNICAL.md`, and references. `killRange(v)=max(0,v/6-5)` is consistently marked as an empirical iyouxin estimate and not used in ordinary spotting checks; the private catalog is excluded. Independent external code/text similarity review and confirmation of the estimate's source remain pending. See `RELEASE-READINESS.md`.
 - [ ] Obtain any needed legal review of custom restrictions and disclaimer; enforceability cannot be guaranteed.
 - [x] CI #20 automatically verifies the generated archives against the two-entry SHA256.txt.
-- [ ] After any further changes, confirm the final CI run and inspect the candidate artifacts (latest observed run `51803154598` succeeded; independent downloaded-artifact inspection still pending).
+- [x] **Latest code-bearing CI and downloaded artifact verified:** run `51805869347`, job `160159415221`, completed successfully; artifact `17856182629` was independently downloaded, SHA-256 checked against its own manifest, ZIP CRC and paths inspected, x64 PE headers verified and private catalog absence confirmed. Exact inner archive hashes are in `RELEASE-READINESS.md`. Later commits were documentation only.
+- [x] **Targeted browser hostile-JSON smoke test:** owner screenshots show injected `img onerror` and `svg onload` strings rendered literally, invalid JSON rejected, and calculator functioning; owner reports `document.body.dataset.wotXss === undefined` in DevTools on the same page. This passes the specific sentinel scenario, **not** comprehensive XSS, CSP, or native WebView2 security testing.
+- [ ] Complete remaining dynamic-HTML sink/CSP checks and clean Windows WebView2 runtime testing, if required for public release.
 - [ ] Explicitly authorize merging PR #1 and creating a public GitHub Release.
 
 ## Workflow
