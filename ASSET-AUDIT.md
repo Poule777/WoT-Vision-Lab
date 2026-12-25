@@ -242,3 +242,17 @@ This newly verifies **two additional exact matches** previously classified as 40
 Checked the public NuGet listing for the **exact pinned version** `Microsoft.Web.WebView2 1.0.3650.58` (https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3650.58), the project's `notices/WebView2.txt`, and `build.py`. The NuGet listing identifies Microsoft as the package owner and provides a license-information link. A third-party published notices compilation independently attributes the same BSD-style three-condition license text to this exact package version (PolyWorks Third Party Notices, https://downloads.polyworks.com/doc/PolyWorksThirdPartyNotices.pdf, page 45). This **corroborates** the notice family but is not a direct comparison with the original package license file.
 
 The Windows ZIP construction in `build.py` explicitly includes `notices/*.txt` and the source ZIP recursively includes the `notices` directory. The precise license text inside the hash-pinned `.nupkg` and the presence of that text in the final built ZIPs should still be verified directly; no license-compliance PASS is asserted from these secondary sources alone. Microsoft documents native WebView2 loader distribution at https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution .
+
+
+## WebView2 primary-source byte verification — PASS (2026-12-25)
+
+Maintainer's read-only PowerShell compared original entries extracted from the SHA-256-pinned official `Microsoft.Web.WebView2` NuGet package `1.0.3650.58` with repository notice files:
+
+| Original NuGet entry | Repository notice | Original and repo size | Result |
+| --- | --- | ---: | --- |
+| `LICENSE.txt` | `notices/WebView2.txt` | 1487 bytes each | **BYTE-IDENTICAL PASS** |
+| `NOTICE.txt` | `notices/WebView2-ThirdParty.txt` | 3894 bytes each | **SHA-256-IDENTICAL PASS** |
+
+For `NOTICE.txt`, original NuGet and immutable GitHub commit `5b9932bac1878a96d3c862a8fdb335ba2afd56d2` each produced SHA-256 `106423785C5B7EBA0A8E61D1837F2132E9C828E20AD530F565D981C1DF60DD90`. The branch raw URL had previously served a stale 3902-byte file, so the successful check used the immutable commit URL. The NuGet archive SHA-256 was rechecked as `911A472128C82AC8BAA0C486C23342CC9DD6E7DC50D754E676726642CA065C60` before extraction.
+
+**Conclusion:** both WebView2 license/notice source-file comparisons **PASS**. This does **not** yet prove that a *new* final distributable ZIP contains the notices: rebuild and inspect both ZIPs after this commit. The earlier CI #20 artifact predates the added `WebView2-ThirdParty.txt`.
