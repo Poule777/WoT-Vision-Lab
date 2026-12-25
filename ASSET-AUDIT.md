@@ -303,3 +303,33 @@ Fetched all **16** previously mismatching candidate SVG files from Lucide commit
 | `MousePointer2` | `mouse-pointer-2.svg` | Both one path; substantially redesigned pointer path. |
 
 **Findings:** all sixteen have identifiable candidate Lucide filenames and corresponding icon subjects; differences range from ordering/serialization to meaningful shape redesign. Do **not** equate candidate-name similarity with verified historical source identity. The two other non-exact icons `ShieldAlert` and `OctagonAlert` are documented separately as partially attributed compositions. **Exact-match tally remains 52/70; 18 unresolved at strict level.** Next action: locate historical Lucide snapshots matching the differing paths or explicitly document permissible modifications and retain license notices. Do not modify the UI geometry solely to increase a metric.
+
+
+## FINAL SVG PROVENANCE: 70 / 70 EXACT — PASS (2026-12-25)
+
+**This section supersedes all earlier interim SVG mismatch counts and HOLD statements specifically about icon source identification.** Historical Lucide revisions explain every one of the 18 outstanding cases. Each icon's embedded SVG child markup was compared against a specific upstream Lucide SVG, stripping the outer wrapper and normalizing inter-element whitespace and the space before `/>` only. No path geometry, element order or attribute value was altered for the comparisons. The earlier 52 exact matches at pinned `d12716834ef2abe45c351e72f023ab69b6738fe2` remain valid.
+
+| Embedded ID | Matching upstream Lucide commit | Upstream filename | Comparison |
+| --- | --- | --- | --- |
+| `i-EyeOff` | [`3a0f8a0a8f1f`](https://github.com/lucide-icons/lucide/commit/3a0f8a0a8f1fa07e10b884a0597856bdafac2450) | `icons/eye-off.svg` | **EXACT** |
+| `i-Send` | [`efcede62e7dd`](https://github.com/lucide-icons/lucide/commit/efcede62e7dd5220f7f8caf0364cff7a45a9c16a) | `icons/send.svg` | **EXACT** |
+| `i-BookOpen` | [`37f32cb73ab3`](https://github.com/lucide-icons/lucide/commit/37f32cb73ab315d947b56b84a17e8aeaf9e1ba4d) | `icons/book-open.svg` | **EXACT** |
+| `i-Leaf` | [`7f30808e308e`](https://github.com/lucide-icons/lucide/commit/7f30808e308ec09f70bc33ca080130b4f90333e9) | `icons/leaf.svg` | **EXACT** |
+| `i-Zap` | [`75b6ac1969d7`](https://github.com/lucide-icons/lucide/commit/75b6ac1969d7fd9c921b88eec63633e42a097ea4) | `icons/zap.svg` | **EXACT** |
+| `i-CircleCheck` | [`672d891a6b3d`](https://github.com/lucide-icons/lucide/commit/672d891a6b3d97fa02c5de0d561f6d7fff4523ee) | `icons/circle-check.svg` | **EXACT** |
+| `i-Table2` | [`94e4cb9d9db5`](https://github.com/lucide-icons/lucide/commit/94e4cb9d9db5907053ebf3636a97c45529cf776b) | `icons/table-2.svg` | **EXACT** |
+| `i-Radar` | [`07039b7619e6`](https://github.com/lucide-icons/lucide/commit/07039b7619e672b4d1531cafd8bec032007d443b) | `icons/radar.svg` | **EXACT** |
+| `i-Trees` | [`1e20d5087aa2`](https://github.com/lucide-icons/lucide/commit/1e20d5087aa2572f8e364edc5362039346fc65da) | `icons/trees.svg` | **EXACT** |
+| `i-TreePine` | [`e2f8bcdb6f8d`](https://github.com/lucide-icons/lucide/commit/e2f8bcdb6f8d34636492c9a06d63f2244227957d) | `icons/tree-pine.svg` | **EXACT** |
+| `i-Mountain` | [`4cf59708416f`](https://github.com/lucide-icons/lucide/commit/4cf59708416ff334601e9200a30efd8f8d3af0d3) | `icons/mountain.svg` | **EXACT** |
+| `i-Binoculars` | [`442e477a9a2f`](https://github.com/lucide-icons/lucide/commit/442e477a9a2f08eafdb1911625f9ce307bbd0cbf) | `icons/binoculars.svg` | **EXACT** |
+| `i-Footprints` | [`278309fe5557`](https://github.com/lucide-icons/lucide/commit/278309fe555772ab01146e48000e87498cf10ea7) | `icons/footprints.svg` | **EXACT** |
+| `i-CircleHelp` | [`7517894f2d97`](https://github.com/lucide-icons/lucide/commit/7517894f2d976c28a06c4fd124e38a4e0ddaf745) | `icons/circle-question-mark.svg` | **EXACT** |
+| `i-MousePointer2` | [`915e8b5b6d34`](https://github.com/lucide-icons/lucide/commit/915e8b5b6d34dcb522f354b460220379d1627653) | `icons/mouse-pointer-2.svg` | **EXACT** |
+| `i-ShieldAlert` | [`aa0b77386c07`](https://github.com/lucide-icons/lucide/commit/aa0b77386c07630e5f1a9f877fd3ba4b2a4a1558) | `icons/shield-alert.svg` | **EXACT** |
+| `i-OctagonAlert` | [`aa0b77386c07`](https://github.com/lucide-icons/lucide/commit/aa0b77386c07630e5f1a9f877fd3ba4b2a4a1558) | `icons/octagon-alert.svg` | **EXACT** |
+| `i-CircleDot` | [`a068aa5d2015`](https://github.com/lucide-icons/lucide/commit/a068aa5d2015d857196befe17513d9a652059d51) | `icons/circle-dot.svg` | **EXACT** |
+
+The historical changes explain earlier mismatches: the 2026-11-03 Lucide rename of `*-alert` to `*-exclamation-point` removed the old filenames (both `ShieldAlert` and `OctagonAlert` match commit `aa0b77386c07630e5f1a9f877fd3ba4b2a4a1558` immediately before the rename). Several other icons match their geometry immediately before 2026 icon redesigns. `CircleDot` matches its original 2022 addition, including the large-circle-first order. `Send` matches a 2024 historical revision. The differences were historical source-version drift, **not evidence of project-side modifications**.
+
+**SVG outcome: 52 pinned-revision exact + 18 historical exact = 70 / 70 strict normalized-markup matches.** The existing `notices/Lucide.txt` contains ISC and Feather MIT notices. This establishes traceable icon source geometry and applicable notice family; it is not a blanket legal opinion or an independent audit of every other asset. No icon code or geometry was modified.
