@@ -323,6 +323,10 @@ $('file').onchange=async e=>{
     const data=JSON.parse(await file.text());
     if(!data||data.version!==1||!Array.isArray(data.entries)||!data.entries.length||data.entries.length>300)throw Error();
     const valid=data.entries.map(validateEntry);
+    if(valid.length+entries.length>300){
+      message(L('Недостаточно места: максимум 300 сборок. Удали старые сборки перед импортом.','Not enough space: maximum 300 builds. Delete old builds before importing.'));
+      return;
+    }
     if(storeEntries([...valid,...entries]))message(L('Добавлено сборок · ','Builds added · ')+valid.length);
     sync();
   }catch{message(L('Не удалось прочитать сборки. Нужен JSON из Vision Lab 1.x до 2 МБ.','Could not read builds. Use a Vision Lab 1.x JSON under 2 MB.'))}
