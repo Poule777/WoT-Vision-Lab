@@ -235,3 +235,10 @@ Fetched the five upstream candidate SVG files at the **same pinned Lucide revisi
 This newly verifies **two additional exact matches** previously classified as 404, giving **at least 51 strict exact matches out of 70** when combined with the previously documented 49, subject to the original comparison's consistency. It leaves **19 symbols not yet proven identical** at this revision: the prior 13 markup mismatches, the three differing recovered candidates, and three unresolved historical names (`Trash2`, `ShieldAlert`, `OctagonAlert`). The other recovered candidates are not presumed equivalent. A mismatch does not by itself establish unlicensed use: historical revisions and permitted modifications require separate review.
 
 **Status: SVG provenance PARTIAL; release gate remains HOLD.**
+
+
+## WebView2 licensing cross-check (2026-12-25)
+
+Checked the public NuGet listing for the **exact pinned version** `Microsoft.Web.WebView2 1.0.3650.58` (https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3650.58), the project's `notices/WebView2.txt`, and `build.py`. The NuGet listing identifies Microsoft as the package owner and provides a license-information link. A third-party published notices compilation independently attributes the same BSD-style three-condition license text to this exact package version (PolyWorks Third Party Notices, https://downloads.polyworks.com/doc/PolyWorksThirdPartyNotices.pdf, page 45). This **corroborates** the notice family but is not a direct comparison with the original package license file.
+
+The Windows ZIP construction in `build.py` explicitly includes `notices/*.txt` and the source ZIP recursively includes the `notices` directory. The precise license text inside the hash-pinned `.nupkg` and the presence of that text in the final built ZIPs should still be verified directly; no license-compliance PASS is asserted from these secondary sources alone. Microsoft documents native WebView2 loader distribution at https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution .
