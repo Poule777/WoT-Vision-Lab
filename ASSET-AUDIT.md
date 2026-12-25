@@ -277,3 +277,29 @@ At pinned Lucide commit `d12716834ef2abe45c351e72f023ab69b6738fe2`, direct upstr
 Source references: https://raw.githubusercontent.com/lucide-icons/lucide/d12716834ef2abe45c351e72f023ab69b6738fe2/icons/shield-check.svg and https://raw.githubusercontent.com/lucide-icons/lucide/d12716834ef2abe45c351e72f023ab69b6738fe2/icons/octagon.svg . The Lucide ISC notice permits modification; this evidence does not prove original authorship of the modifications or independently certify redistribution rights.
 
 **Tally unchanged:** 52 exact normalized matches, 18 not yet exact. These two are now **partially attributed** rather than completely unknown. No embedded SVG geometry was changed.
+
+
+## Sixteen remaining SVG mismatches — complete pinned-source triage (2026-12-25)
+
+Fetched all **16** previously mismatching candidate SVG files from Lucide commit `d12716834ef2abe45c351e72f023ab69b6738fe2` and inspected their child element sequences against `app/symbols.inc`. All sixteen upstream candidate files exist. This is a **structural classification**, not a historical-version search or a full geometry-equivalence proof.
+
+| Embedded symbol | Pinned upstream candidate | Structural finding |
+| --- | --- | --- |
+| `Radar` | `radar.svg` | 8 matching element types/order; some SVG path commands expressed differently (absolute versus relative). |
+| `BookOpen` | `book-open.svg` | Both 2 paths; materially different coordinates/path construction. |
+| `EyeOff` | `eye-off.svg` | Both 4 paths; small path parameter difference (e.g. `10.747` versus `10.8`). |
+| `Trees` | `trees.svg` | Both 4 paths; path closure commands differ. |
+| `TreePine` | `tree-pine.svg` | Both 2 paths; path closure/terminal segment differs. |
+| `Leaf` | `leaf.svg` | Both 2 paths; substantially redesigned path data. |
+| `Mountain` | `mountain.svg` | Both 1 path; substantially redesigned path data. |
+| `Zap` | `zap.svg` | Both 1 path; substantially redesigned path data. |
+| `Binoculars` | `binoculars.svg` | Both 6 paths; beginning of path data matches, but strict markup comparison previously failed. |
+| `CircleDot` | `circle-dot.svg` | Both 2 circles with same shown attributes; **order reversed** (large circle first in embedded, small circle first upstream). SVG circle drawing order may be visually equivalent here; not strict-markup-identical. |
+| `Footprints` | `footprints.svg` | Both 4 paths; starting path data matches; later differences require review. |
+| `CircleCheck` | `circle-check.svg` | Same circle, different checkmark path coordinates. |
+| `Send` | `send.svg` | Both 2 paths; substantially redesigned path data. |
+| `CircleHelp` | `circle-question-mark.svg` | Same circle/dot, different question-mark path. |
+| `Table2` | `table-2.svg` | Embedded one compound path; upstream two paths plus a rounded rectangle. |
+| `MousePointer2` | `mouse-pointer-2.svg` | Both one path; substantially redesigned pointer path. |
+
+**Findings:** all sixteen have identifiable candidate Lucide filenames and corresponding icon subjects; differences range from ordering/serialization to meaningful shape redesign. Do **not** equate candidate-name similarity with verified historical source identity. The two other non-exact icons `ShieldAlert` and `OctagonAlert` are documented separately as partially attributed compositions. **Exact-match tally remains 52/70; 18 unresolved at strict level.** Next action: locate historical Lucide snapshots matching the differing paths or explicitly document permissible modifications and retain license notices. Do not modify the UI geometry solely to increase a metric.
