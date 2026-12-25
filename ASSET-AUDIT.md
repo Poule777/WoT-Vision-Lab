@@ -97,3 +97,9 @@ The maintainer uploaded `WoT-Vision-Lab-Windows-review.zip` from successful work
 - Workflow #18 was independently confirmed `completed/success` via GitHub Actions API, with the matching head SHA and an uploaded review artifact.
 
 **Meaning of PASS:** integrity of the exact uploaded archives, expected package contents, and the current model tests. This is **not** malware certification, a full GUI/Windows execution test on this exact artifact, or legal provenance clearance. Existing release blockers concerning asset provenance and license review remain in force. Do not merge or publish without final approval.
+
+## Font distribution channel investigation (2026-12-25)
+
+The four bundled files have **variable-font** names (`*-cyrillic-wght-normal.woff2` and `*-latin-wght-normal.woff2`). Fontsource documents this naming scheme for its variable-font CDN: `https://cdn.jsdelivr.net/fontsource/fonts/{id}:vf@{version}/{subset}-{axes}-{style}.woff2`. See https://fontsource.org/docs/getting-started/cdn . The documented package names are `@fontsource-variable/exo-2` and `@fontsource-variable/golos-text`; the ordinary `fontsource/font-files/fonts/google/<family>/files` directory exposes static `400-normal`, etc. files and is **not an appropriate byte-for-byte comparison source for these variable WOFF2s**.
+
+**Proposed precise provenance comparison:** obtain the version-pinned variable-font package archives from npm or Fontsource CDN (do not use mutable `latest` as the final evidence); compare each of the four WOFF2 SHA-256 digests against the values already recorded above. Preserve package version, download URL and package license with the result. Until those comparisons are performed, retain the font-provenance blocker. No bundled font was changed in this investigation.
