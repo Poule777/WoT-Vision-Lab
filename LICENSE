@@ -1,0 +1,35 @@
+# WoT Vision Lab Source-Available Noncommercial License 1.0
+
+Copyright (c) 2026 Poule777, solely to the extent of rights lawfully held in original contributions.
+
+This is a custom **source-available**, **non-open-source** license. It is **not** GPL, MIT, or an OSI-approved license. Third-party materials retain their own licenses.
+
+## 1. Grant
+Subject to these terms, permission is granted at no charge to obtain, download, run, inspect, and privately modify the covered original software for personal, educational, research, and other **noncommercial** purposes. Sharing unmodified copies free of charge is permitted if this license, copyright/provenance notices, third-party notices, and disclaimers accompany every copy and no endorsement is implied.
+
+## 2. Public demonstrations and commentary
+You may publish screenshots, recordings, tutorials, reviews, livestreams, commentary, and demonstrations of the software, including on advertising-supported or monetized video and streaming platforms, without requesting additional permission. Such coverage does not authorize distributing modified software, using the project's branding to imply sponsorship, or licensing its code commercially.
+
+## 3. Restrictions
+Without prior written permission from the relevant rights holder, you may not:
+- sell, sublicense for a fee, rent, or otherwise commercially exploit the covered original software or its derivatives;
+- use the covered original software or derivatives as part of a paid product or commercial service;
+- publicly distribute modified versions or derivative software, whether free or paid;
+- falsely claim authorship, official affiliation, sponsorship, or endorsement by the maintainer.
+
+Private modifications and sharing patches or suggestions with the maintainer for review are permitted, provided that sharing does not redistribute covered modified software. The restrictions apply only to material for which the licensor holds enforceable rights, not independently created works or third-party components under their own terms.
+
+## 4. Branding and attribution
+This license does not grant trademark or branding rights in the project name, logo, or maintainer identity for promotion of unrelated products or services. Accurate, nominative references to the project and ordinary reviews are allowed. Retain applicable copyright, license, provenance, and third-party notices.
+
+## 5. Third-party components
+The Exo 2 and Golos Text fonts are separately licensed under SIL Open Font License 1.1; Lucide/Feather icons under their respective ISC/MIT terms; Microsoft WebView2 components under their applicable Microsoft terms. Their permissions and conditions are not overridden by this license. World of Tanks and related marks belong to their respective owners. The excluded third-party vehicle catalog is not licensed here.
+
+## 6. No warranties or assumption of liability
+TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE COVERED SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTIES OF ANY KIND. TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSOR DISCLAIMS LIABILITY FOR DAMAGES ARISING FROM USE OF THE SOFTWARE. NOTHING HERE EXCLUDES LIABILITY THAT CANNOT LAWFULLY BE EXCLUDED.
+
+## 7. Termination and permissions
+Permissions under this license terminate upon material violation of its conditions, subject to applicable law. Separate permissions can be requested from the rights holder. No rights are granted beyond those the licensor actually owns.
+
+## 8. Scope
+These terms cover the original project contributions expressly distributed under this license. They do not purport to relicense third-party content, uncopyrightable material, or material for which ownership or licensing rights have not been established. This license does not prevent misuse by itself and does not guarantee immunity from legal claims.
