@@ -46,3 +46,18 @@ Read the complete `validateEntry`, import, storage and library-rendering section
 **Specific robustness issues / limits:** (1) importing up to 300 valid entries into a library that already contains entries can exceed the 300-entry intended cap: `storeEntries([...valid,...entries])` rejects the merged collection and reports a generic import failure; this is an availability/usability behavior, not an established code-execution issue. (2) **CORRECTION to initial hypothesis:** the planner scans through 565 m while ordinary spotting range is capped at 445 m; therefore a non-blocked scenario has a safe candidate at 446 m or later, even at maximum enemy view. A blocked scenario returns `recommended:null` but is explicitly handled by `shotDialog()` before dereference. The alleged `null m` bug was **not reproducible from the model's reachable states**. Added a boundary regression test for both cases. No unnecessary UI fallback was introduced. (3) These static checks do not cover all `innerHTML` sinks or runtime CSP behavior, and do not establish that malformed JSON is safe under every possible browser/runtime condition.
 
 **Disposition:** security gate stays OPEN for browser-based hostile-input and CSP testing. The JSON collection-cap case now produces a specific localized message before attempting to store; a planner boundary regression test was added. These changes are pending fresh CI verification. The earlier alleged planner null-state defect is withdrawn.
+
+
+## Independent downloaded CI artifact verification — PASS (2026-12-25)
+
+Independently downloaded **GitHub Actions run [51805869347](https://github.com/Poule777/WoT-Vision-Lab/actions/runs/51805869347)**, job `160159415221` (completed **success**), artifact ID `17856182629`, and examined its actual bytes outside the CI runner. This is the artifact created for the code changes to the import-cap message and planner regression test.
+
+| Downloaded artifact | Size | Independently computed SHA-256 |
+| --- | ---: | --- |
+| `WoT-Vision-Lab-Windows-review.zip` (outer Actions artifact) | 566,417 bytes | `23640da2de010ad27dca68fdc114c1e380067e861d374bf1914d7f83239c8eb6` |
+| `WoTVisionLab-1.3-win64.zip` | 312,470 bytes | `8a92af31d2d3ded07a3ed4239f34e521a8af96355fa92b33f54d986e0434d48e` |
+| `WoTVisionLab-1.3-source.zip` | 257,367 bytes | `34443aba23b057dbbc8d04b607bbd6942e2173d28cecf5bbcd86a13c12f61af0` |
+
+The nested ZIP SHA-256 digests **both exactly match** the artifact's `SHA256.txt`; Python `zipfile.testzip()` returned no CRC errors for either ZIP. Windows archive has 10 entries, including EXE, WebView2 loader, standalone HTML, README, LICENSE, and five required notice files. Source archive has 39 entries including `app/catalog.js` with `const catalog = []`. Standalone built HTML (338,290 bytes) likewise includes an empty catalog declaration. Both `WoTVisionLab.exe` and `WebView2Loader.dll` have valid `MZ` and `PE\\0\\0` headers and x64 machine ID `0x8664`. The Windows CI logs independently report passing model tests, license/notice checks, and archive verification.
+
+**Disposition:** the **final artifact integrity / packaging verification gate is CLOSED** for this exact run and these exact bytes. This does not constitute executing the EXE on a clean Windows host, antivirus scanning, runtime hostile-JSON testing, or legal/trademark clearance. Public Release and PR merge remain on HOLD pending those separate decisions and explicit owner authorization.
