@@ -28,15 +28,21 @@ def verify(directory):
                 assert prefix + 'notices/' + notice + '.txt' in names
             third_party = z.read(prefix + 'notices/WebView2-ThirdParty.txt')
             assert hashlib.sha256(third_party).hexdigest() == '106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90', f'WebView2 NuGet NOTICE mismatch: {filename}'
-            assert prefix + 'LICENSE' in names
+            for member in ('LICENSE','DISCLAIMER.md'):
+                assert prefix + member in names
             if 'source' in filename:
                 assert b'const catalog = []' in z.read(prefix + 'app/catalog.js')
-                assert prefix + 'test/model.cjs' in names
+                for member in ('test/model.cjs','test/storage.cjs','app/storage.js','RELEASE-READINESS.md'):
+                    assert prefix + member in names, f'missing release source file: {member}'
                 for member in ('native/generate_icon.py', 'docs/ICON-PROVENANCE.md'):
                     assert prefix + member in names, f'missing icon provenance: {member}'
                 expected_icon = Path(__file__).resolve().parents[1] / 'native/vision.ico'
                 assert z.read(prefix + 'native/vision.ico') == expected_icon.read_bytes(), 'source ZIP icon differs from checked-in asset'
             else:
+                html = z.read(prefix + 'WoTVisionLab.html').decode('utf-8').replace('\r\n','\n')
+                for member in ('LICENSE','DISCLAIMER.md'):
+                    content = z.read(prefix + member).decode('utf-8').replace('\r\n','\n').replace('--','- -')
+                    assert f'<!-- {member}\n{content} -->' in html, f'missing complete embedded notice: {member}'
                 for blob, label in ((z.read(prefix + 'WoTVisionLab.exe'), 'exe'), (z.read(prefix + 'WebView2Loader.dll'), 'dll')):
                     assert blob[:2] == b'MZ', f'bad DOS header: {label}'
                     offset = int.from_bytes(blob[0x3c:0x40], 'little')

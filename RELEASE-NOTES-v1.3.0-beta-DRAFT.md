@@ -9,7 +9,7 @@ WoT Vision Lab is a free, unofficial, bilingual (Russian/English) Windows calcul
 - Manual entry of vehicle view range, camouflage, firing and movement statistics.
 - Two-way spotting estimates with foliage, cover, movement and equipment modifiers.
 - Shot-distance planner, spotting-timer training simulation, comparison views and scenario library.
-- JSON export/import of saved scenarios, with size, count and value validation.
+- JSON export/import of saved scenarios, with size, count and value validation; stale or unreadable collections are protected from overwrites by cooperating updated instances. If safe persistence is unavailable, export session data before closing.
 - Portable Windows x64 EXE based on Microsoft WebView2, plus standalone HTML in the Windows archive.
 
 ## Important limitations
@@ -23,9 +23,9 @@ WoT Vision Lab is a free, unofficial, bilingual (Russian/English) Windows calcul
 
 Source is available under the custom **WoT Vision Lab Source-Available Noncommercial License 1.0**; it is **not** OSI-approved open source. Free unmodified redistribution with notices is allowed; public redistribution of modified versions and commercial use of the covered original software are restricted. Third-party fonts, icons and WebView2 components retain their separate licenses. Project directed and maintained by Poule777 with substantial AI assistance; no claim of exclusive copyright in uncopyrightable AI-generated material.
 
-## Previous candidate verification (before icon replacement)
+## Previous candidate verification (before icon and storage changes)
 
-The hashes below are historical and **must not** be used for the new icon-bearing candidate. Fresh CI, artifact inspection and updated release hashes are required.
+The hashes below are historical and **must not** be used for the new storage-fix candidate. The icon-bearing commit `82a388c` also passed CI and independent artifact checks (run `51809030414`). Fresh CI, artifact inspection and updated release hashes are required.
 
 GitHub Actions run [51805869347](https://github.com/Poule777/WoT-Vision-Lab/actions/runs/51805869347) completed successfully. Its downloaded artifact [17856182629](https://github.com/Poule777/WoT-Vision-Lab/actions/runs/51805869347/artifacts/17856182629) was independently checked for ZIP CRC, SHA-256, notices, empty vehicle catalog and Windows x64 PE headers.
 

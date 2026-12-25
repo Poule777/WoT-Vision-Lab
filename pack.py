@@ -15,6 +15,6 @@ for filename in sorted((app/'fonts').glob('*.woff2')):
 html=read('index.html').replace('/*FONTS*/',fonts).replace('<!--ICONS-->',read('symbols.inc'))
 for k,f in dict(STYLE='theme.css',DATA='catalog.js',MODEL='model.js',LANG='language.js',MAP='map.js',TOOLS='tools.js',STORAGE='storage.js',UI='ui.js').items():
     html=html.replace(f'/*{k}*/',read(f))
-for file in sorted((root/'notices').glob('*.txt')):
+for file in [*sorted((root/'notices').glob('*.txt')),root/'LICENSE',root/'DISCLAIMER.md']:
     html+='\n<!-- '+file.name+'\n'+file.read_text(encoding='utf-8').replace('--','- -')+' -->\n'
 (out/'WoTVisionLab.html').write_text(html,encoding='utf-8')

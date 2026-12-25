@@ -31,6 +31,15 @@ previous results. Only enable conditional perks when active.
 4. Запусти WoTVisionLab.exe. В заголовке окна должна быть версия 1.3.
    Если список пуст, открой «Мои сборки» → «Импорт» и выбери копию JSON.
    Если сборки уже на месте, повторный импорт создаст дубликаты.
+   Совместимость всех экспортов 1.0–1.2 не проверена. Если импорт отклонён
+   (например, нет скорости снаряда), не удаляй исходный JSON или профиль.
+   Закрой старые версии перед запуском новой.
+
+Защита сборок
+При повреждённой коллекции, конфликте окон или недоступной блокировке записи
+изменения остаются в памяти. Открой «Мои сборки» и экспортируй JSON до закрытия.
+Если старые данные не прочитались, кнопка «Выгрузить исходные данные» сохраняет
+необработанное значение отдельно. Это резервная копия, не готовый импорт.
 
 Первый запуск
 Распакуй архив целиком. Оставь WoTVisionLab.exe, WebView2Loader.dll,
@@ -86,10 +95,10 @@ WoTVisionLab.html и папку notices рядом. Дважды нажми на
 Методика https://iyouxin.eu/info
 
 Точность
-Сверено 1 048 профилей iyouxin.eu на 25.12.2026. В каждом одна конфигурация
-орудия. У новых профилей при расчёте сохраняется полная точность базовых
-коэффициентов. Старые сборки используют сохранённые значения. Для загрузки
-новых коэффициентов заново выбери машину и задай оборудование.
+Исторически проверялись профили iyouxin.eu; в этой версии каталог удалён.
+Старые успешно загруженные сборки используют сохранённые значения.
+Для новых сценариев введи обзор, маскировку и скорость вручную,
+используя данные ангара. Сверяй параметры и не удваивай бонусы.
 Приоритет у значений из ангара. Пороги относятся к новому засвету одним
 наблюдателем. Рельеф, частичная видимость, другие танки и серверные
 интервалы не моделируются. Программа работает локально без связи с игрой.
@@ -104,6 +113,15 @@ Upgrade from 1.0–1.2
 3. Copy the contents of WoTVisionLab over your old files, keeping the same path.
 4. Run WoTVisionLab.exe. Select EN at the top. Import your JSON backup only
    if the list is empty. Repeated imports add duplicate entries.
+   Compatibility with every 1.0–1.2 export is unverified. If import rejects
+   one (for example, if shell velocity is absent), retain the original JSON
+   and profile. Close older versions before opening the new build.
+
+Build storage protection
+If the stored collection is unreadable, another window changed it, or safe
+locking is unavailable, changes stay in memory. In My builds, export JSON
+before closing. Export original data preserves unreadable raw storage
+separately for recovery; it is not an import-ready file.
 
 First launch
 Extract all files to one directory. Keep WoTVisionLab.exe, WebView2Loader.dll,
@@ -137,9 +155,10 @@ The interval includes only distances where the shooter starts hidden,
 can be spotted after firing and meets the timing estimate. No guarantee.
 Method https://iyouxin.eu/info
 
-The 1,048 profiles checked on 25 Dec 2026 come from iyouxin.eu. Each uses one
-gun configuration. New profiles retain raw precision. Legacy builds keep saved
-values. Crew and gear calculations are estimates. Only new detection by one
+Previously checked iyouxin.eu profiles are not included in this version.
+Successfully loaded legacy builds retain their saved values. For new scenarios,
+enter view range, concealment and shell velocity manually using garage data.
+Crew and gear calculations are estimates. Only new detection by one
 observer on a single sight line is simulated. Terrain, partial exposure, other
 vehicles and server polling are excluded. The app runs offline, independently
 of the game. World of Tanks belongs to Wargaming. See notices for licences.

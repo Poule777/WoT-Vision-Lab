@@ -108,7 +108,7 @@ The four bundled files have **variable-font** names (`*-cyrillic-wght-normal.wof
 
 **Result: PASS for all four files.** The previous investigation's outstanding byte-comparison step is now complete, using a pinned upstream Git revision rather than a mutable package tag.
 
-Source: `fontsource/font-files`, commit `8de190c83953576306c164bbc6d797539ec11aed`, under `fonts/variable/{exo-2,golos-text}/files/`. GitHub's Contents API returns the upstream Git **blob SHA-1**. Independently read each WOFF2 from the uploaded release source ZIP and calculated its Git blob object ID as `SHA1("blob " + decimal_length + "\\0" + raw_bytes)`. **All four IDs and byte sizes match exactly**, which provides strong byte-for-byte provenance evidence without relying on filenames or internal font version strings alone.
+Source: `fontsource/font-files`, commit `8de190c83953576306c164bbc6d797539ec11aed`, under `fonts/variable/{exo-2,golos-text}/files/`. GitHub's Contents API returns the upstream Git **blob SHA-1**. Independently read each WOFF2 from the uploaded release source ZIP and calculated its Git blob object ID as `SHA1(b"blob " + str(len(raw_bytes)).encode("ascii") + bytes([0]) + raw_bytes)`. **All four IDs and byte sizes match exactly**, which provides strong byte-for-byte provenance evidence without relying on filenames or internal font version strings alone.
 
 | Bundled file | Bytes | Local Git blob SHA-1 = upstream GitHub blob SHA-1 |
 | --- | ---: | --- |
