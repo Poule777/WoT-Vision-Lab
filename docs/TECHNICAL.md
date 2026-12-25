@@ -1,5 +1,10 @@
 # WoT Vision Lab 1.3
 
+
+## Release review status (2026-12-25)
+
+This is a review candidate under the custom noncommercial LICENSE, not an approved public release. The Windows EXE was launched and core UI tested by the maintainer on Windows on 2026-12-25; earlier statements below about Windows testing reflect historical build notes. The 1,048-vehicle catalog is excluded; enter vehicle statistics manually. Third-party notices apply separately. Legal and asset provenance review remains open; see ASSET-AUDIT.md.
+
 1.3 · Расчёт экипажа / Crew estimates
 Для AMX 29 Bélier с базой 390 м проверь Разведку, Радиоперехват, Боевое
 братство и Крепкий кофе. С вентиляцией +6% расчёт даёт около 451 м,
@@ -22,7 +27,7 @@ previous results. Only enable conditional perks when active.
 
 ## Как пользоваться
 
-Инструкция для игрока приведена в README.txt. Релиз включает исполняемый файл x64 без цифровой подписи, загрузчик Microsoft WebView2 x64 и локальный документ HTML. В Windows используется установленная среда WebView2 Evergreen. Этот выпуск собран на Linux. Интерфейс проверен в Chromium. Нативное окно на Windows требует проверки.
+Инструкция для игрока приведена в README.txt. Релиз включает исполняемый файл x64 без цифровой подписи, загрузчик Microsoft WebView2 x64 и локальный документ HTML. В Windows используется установленная среда WebView2 Evergreen. Этот выпуск собран на Linux. Интерфейс проверен в Chromium. Нативное окно проверено сопровождающим на Windows 25.12.2026; проверка не является гарантией безопасности.
 
 ## Переход с 1.0–1.2
 
