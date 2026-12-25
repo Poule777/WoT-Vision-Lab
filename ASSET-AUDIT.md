@@ -333,3 +333,8 @@ Fetched all **16** previously mismatching candidate SVG files from Lucide commit
 The historical changes explain earlier mismatches: the 2026-11-03 Lucide rename of `*-alert` to `*-exclamation-point` removed the old filenames (both `ShieldAlert` and `OctagonAlert` match commit `aa0b77386c07630e5f1a9f877fd3ba4b2a4a1558` immediately before the rename). Several other icons match their geometry immediately before 2026 icon redesigns. `CircleDot` matches its original 2022 addition, including the large-circle-first order. `Send` matches a 2024 historical revision. The differences were historical source-version drift, **not evidence of project-side modifications**.
 
 **SVG outcome: 52 pinned-revision exact + 18 historical exact = 70 / 70 strict normalized-markup matches.** The existing `notices/Lucide.txt` contains ISC and Feather MIT notices. This establishes traceable icon source geometry and applicable notice family; it is not a blanket legal opinion or an independent audit of every other asset. No icon code or geometry was modified.
+
+
+## Application icon replacement — 2026-12-25
+
+The historical ICO discussed above has been replaced by an original AI-assisted geometric design generated from `native/generate_icon.py`. No external artwork input. Local decoding of all seven sizes passed; SHA-256 `fe79ef2792dce84921ca6b66e872a1183ac4e665603f4724d56da7008fdefea8`. See `docs/ICON-PROVENANCE.md` for creation/export details. This supersedes the previous missing generation-record finding for the current ICO. The next Windows artifact must be rebuilt and independently verified. No trademark clearance or exclusive copyright claim is made.

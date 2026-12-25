@@ -1,6 +1,6 @@
 # Publication gate — 2026-12-25
 
-**Decision: HOLD public Release and merge.** Current Windows build, 70/70 SVG provenance, final downloaded ZIP integrity and the owner-run targeted XSS smoke test are validated, but ICO origin, formula/text rights, comprehensive security coverage, legal review and final approval remain outstanding. See `RELEASE-READINESS.md`.
+**Decision: HOLD public Release and merge.** Current Windows build, 70/70 SVG provenance, final downloaded ZIP integrity and the owner-run targeted XSS smoke test are validated, but the replacement icon requires fresh CI verification; formula/text rights, comprehensive security coverage, branding/legal review and final approval remain outstanding. See `RELEASE-READINESS.md`.
 
 ## Completed
 
@@ -18,7 +18,8 @@
 - [x] **Exact bundled fonts verified:** all four WOFF2 files have byte-for-byte matching Git blob SHA-1 and sizes against pinned Fontsource `fontsource/font-files` revision `8de190c83953576306c164bbc6d797539ec11aed`; SIL OFL 1.1 notices included. See `ASSET-AUDIT.md`.
 - [x] **SVG provenance PASS: all 70/70 symbols matched exact normalized SVG child markup** to pinned or historical Lucide commits, with commit-by-commit links for the 18 historical exceptions in `ASSET-AUDIT.md`. Existing ISC/Feather MIT notices retained; no UI geometry changed.
 - [x] Visually inspect the reported ChatGPT-generated ICO: no obvious Wargaming wordmark was seen; 7 icon sizes parsed. This is **not** trademark clearance.
-- [ ] Preserve a verifiable generation record or replace the icon if its provenance is disputed.
+- [x] Replace the undocumented old ICO with an original, source-defined geometric icon and record its creation/export method and SHA-256 in `docs/ICON-PROVENANCE.md`. Seven frames decoded locally. This closes the missing creation-record issue for the new asset, not trademark clearance.
+- [ ] Verify the new icon in fresh Windows CI and downloaded ZIPs; owner to visually confirm the new app icon and launch the current EXE.
 - [x] **WebView2 binary provenance:** maintainer independently downloaded official Microsoft.Web.WebView2 1.0.3650.58 from NuGet; package SHA-256 `911A472128C82AC8BAA0C486C23342CC9DD6E7DC50D754E676726642CA065C60` matched the build pin, and extracted `build/native/x64/WebView2Loader.dll` SHA-256 `8427B1FC58EC707813E5C0A51EB5D69397BB333250A7B891BE4D3B123F1E0F1C` matched the clean CI DLL exactly (maintainer PowerShell output, 2026-12-25).
 - [x] Inspect pinned NuGet SDK license metadata and license body: maintainer verified hash-pinned 1.0.3650.58 package contains `LICENSE.txt` (1487 bytes), `NOTICE.txt` (3894 bytes), and `.nuspec` with `<license type="file">LICENSE.txt</license>`. The original `LICENSE.txt` and `notices/WebView2.txt` were compared byte-for-byte by the maintainer: **PASS** (1487 bytes each).
 - [x] Add `notices/WebView2-ThirdParty.txt` containing the supplied NuGet NOTICE text, including ANTLR and StringTemplate notices; `build.py` already bundles `notices/*.txt` in Windows and source archives.

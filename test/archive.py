@@ -32,13 +32,17 @@ def verify(directory):
             if 'source' in filename:
                 assert b'const catalog = []' in z.read(prefix + 'app/catalog.js')
                 assert prefix + 'test/model.cjs' in names
+                for member in ('native/generate_icon.py', 'docs/ICON-PROVENANCE.md'):
+                    assert prefix + member in names, f'missing icon provenance: {member}'
+                expected_icon = Path(__file__).resolve().parents[1] / 'native/vision.ico'
+                assert z.read(prefix + 'native/vision.ico') == expected_icon.read_bytes(), 'source ZIP icon differs from checked-in asset'
             else:
                 for blob, label in ((z.read(prefix + 'WoTVisionLab.exe'), 'exe'), (z.read(prefix + 'WebView2Loader.dll'), 'dll')):
                     assert blob[:2] == b'MZ', f'bad DOS header: {label}'
                     offset = int.from_bytes(blob[0x3c:0x40], 'little')
                     assert blob[offset:offset+4] == b'PE\0\0', f'bad PE header: {label}'
                     assert int.from_bytes(blob[offset+4:offset+6], 'little') == 0x8664, f'not x64: {label}'
-    print('PASS — SHA-256, CRC, ZIP paths, notices, empty catalog and x64 PE headers')
+    print('PASS — SHA-256, CRC, ZIP paths, notices, empty catalog, icon provenance and x64 PE headers')
 
 if __name__ == '__main__':
     verify(sys.argv[1] if len(sys.argv) > 1 else 'dist')

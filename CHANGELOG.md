@@ -3,6 +3,8 @@
 ## 1.3.0 beta
 Crew efficiency, food, Brothers in Arms, ventilation, Perfect Charge and garage override.
 
+- Replaced the Windows application icon with a documented original geometric design.
+
 ## 1.2
 RU/EN, comparison, dragging, timer, finishing-shot estimate.
 

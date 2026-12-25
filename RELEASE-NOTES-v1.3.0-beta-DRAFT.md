@@ -23,7 +23,9 @@ WoT Vision Lab is a free, unofficial, bilingual (Russian/English) Windows calcul
 
 Source is available under the custom **WoT Vision Lab Source-Available Noncommercial License 1.0**; it is **not** OSI-approved open source. Free unmodified redistribution with notices is allowed; public redistribution of modified versions and commercial use of the covered original software are restricted. Third-party fonts, icons and WebView2 components retain their separate licenses. Project directed and maintained by Poule777 with substantial AI assistance; no claim of exclusive copyright in uncopyrightable AI-generated material.
 
-## Release candidate verification
+## Previous candidate verification (before icon replacement)
+
+The hashes below are historical and **must not** be used for the new icon-bearing candidate. Fresh CI, artifact inspection and updated release hashes are required.
 
 GitHub Actions run [51805869347](https://github.com/Poule777/WoT-Vision-Lab/actions/runs/51805869347) completed successfully. Its downloaded artifact [17856182629](https://github.com/Poule777/WoT-Vision-Lab/actions/runs/51805869347/artifacts/17856182629) was independently checked for ZIP CRC, SHA-256, notices, empty vehicle catalog and Windows x64 PE headers.
 
@@ -36,7 +38,7 @@ The owner tested a hostile JSON import in a Chromium browser: injected HTML appe
 
 ## Outstanding before public release
 
-1. Preserve an original generation record for `native/vision.ico` or replace it with a clearly documented original icon; assess potential branding conflicts.
+1. The previous ICO was replaced with a source-defined original geometric icon (`docs/ICON-PROVENANCE.md`). Confirm the new design, assess potential branding conflicts, and verify the fresh Windows build and both release ZIPs.
 2. Finish rights review for model derivation, documentation, AI-assisted contributions and custom license. Seek qualified legal review where necessary.
 3. Complete desired native WebView2 clean-machine and broader security checks.
 4. Obtain explicit owner authorization to merge PR #1 and publish a public GitHub Release.

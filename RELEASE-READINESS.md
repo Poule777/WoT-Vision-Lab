@@ -23,7 +23,7 @@ Date: 2026-12-25. Branch: `Poule777-patch-1`. This is a static repository review
 
 ## Outstanding release gates
 
-1. **ICO provenance:** `native/vision.ico` has a maintainer-reported AI-generation origin and no obvious Wargaming wordmark, but the original generation evidence and independent trademark similarity clearance are missing. Obtain a generation record or replace with a newly documented original asset.
+1. **ICO provenance:** the old undocumented icon has been replaced by a new original, source-defined geometric icon; see `docs/ICON-PROVENANCE.md` for its drawing source, export method and hash. Owner visual acceptance and branding/trademark review remain open; fresh Windows CI and artifact verification are required.
 2. **Model and documentation rights:** compare the implementation/explanatory text against primary sources for any protected expression, and confirm empirical assumptions and limitations are prominently disclosed. Do not imply the formula is official.
 3. **Security:** test hostile JSON input, all dynamic HTML sinks, CSP in built HTML, and native app on clean Windows. Existing tests do not cover these exhaustively.
 4. **Legal review:** custom license, rights to AI-assisted original contributions, and non-affiliation/branding; counsel if desired.
@@ -80,3 +80,8 @@ The owner supplied two screenshots from a Chromium-based browser opening `WoTVis
 ## Owner DevTools XSS sentinel check — 2026-12-25
 
 Following the hostile-title import screenshots, the owner executed `document.body.dataset.wotXss` in the same browser page's DevTools Console and reported **`undefined`**. The test payloads attempted to assign `document.body.dataset.wotXss=1` via an `img onerror` handler and `=2` via an `svg onload` handler. The result is consistent with neither test handler executing. Together with the screenshots showing literal escaped markup in library and selectors, this **passes the specific owner-executed XSS sentinel smoke test**. This is user-reported console evidence, not an independently captured browser trace, and is not a comprehensive XSS audit. Other HTML sinks, CSP behavior, and Windows WebView2 runtime remain untested.
+
+
+## New application icon — 2026-12-25
+
+Local ICO frame decoding passed for the seven intended sizes; the drawing source is retained in `native/generate_icon.py`. The exact earlier CI artifact hashes remain historical evidence only, because this change affects the EXE's icon resource and source ZIP. Fresh CI and downloaded artifact verification are pending. No model or UI logic was changed.
