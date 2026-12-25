@@ -24,8 +24,10 @@ def verify(directory):
             for name in names:
                 assert not name.startswith('/') and '\\' not in name and '..' not in Path(name).parts, f'unsafe ZIP path: {name}'
                 assert name.startswith(prefix), f'unexpected ZIP root: {name}'
-            for notice in ('Exo2', 'GolosText', 'Lucide', 'WebView2'):
+            for notice in ('Exo2', 'GolosText', 'Lucide', 'WebView2', 'WebView2-ThirdParty'):
                 assert prefix + 'notices/' + notice + '.txt' in names
+            third_party = z.read(prefix + 'notices/WebView2-ThirdParty.txt')
+            assert hashlib.sha256(third_party).hexdigest() == '106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90', f'WebView2 NuGet NOTICE mismatch: {filename}'
             assert prefix + 'LICENSE' in names
             if 'source' in filename:
                 assert b'const catalog = []' in z.read(prefix + 'app/catalog.js')
