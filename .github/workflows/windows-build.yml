@@ -62,6 +62,9 @@ jobs:
             $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
             "$hash  $_"
           } | Set-Content -Path dist/SHA256.txt -Encoding ascii
+      - name: Independently verify release archives and x64 binaries
+        shell: pwsh
+        run: python test/archive.py dist
       - uses: actions/upload-artifact@v4
         with:
           name: WoT-Vision-Lab-Windows-review
