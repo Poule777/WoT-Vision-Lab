@@ -35,3 +35,14 @@ Date: 2026-12-25. Branch: `Poule777-patch-1`. This is a static repository review
 **HOLD**, despite the now-complete SVG source attribution and passing technical CI. The remaining gates are **not** equivalent to known infringements or vulnerabilities; they are unverified claims that should not be silently marked PASS.
 
 For a low-risk review candidate, keep PR #1 Draft and continue distributing only through controlled GitHub Actions review artifacts until the outstanding issues are resolved.
+
+
+## Focused JSON import / native-host security review — 2026-12-25
+
+Read the complete `validateEntry`, import, storage and library-rendering section of `app/ui.js` and the WebView2 bootstrap in `native/main.c`.
+
+**Confirmed controls:** imported JSON file size is limited to 2,000,000 bytes; format requires `version===1` and 1–300 entries; each scenario requires exactly two tanks, at most eight bushes, bounded numeric fields, whitelisted vehicle types/gear values, and bounded strings. `validateEntry` reconstructs the stored scenario using explicit keys rather than retaining arbitrary top-level object properties. The library table escapes imported title and vehicle names with `h(...)` before injecting HTML. Native WebView2 explicitly disables web messages and host objects. No native shell command or game-client integration was found in reviewed code.
+
+**Specific robustness issues / limits:** (1) importing up to 300 valid entries into a library that already contains entries can exceed the 300-entry intended cap: `storeEntries([...valid,...entries])` rejects the merged collection and reports a generic import failure; this is an availability/usability behavior, not an established code-execution issue. (2) The shot planner's UI dereferences `recommended` without handling a null result from `shotPlan()` when no safe distance exists. This may display `null m` and produce a zero-distance apply action; needs a regression test and UI fallback before shipping. (3) These static checks do not cover all `innerHTML` sinks or runtime CSP behavior, and do not establish that malformed JSON is safe under every possible browser/runtime condition.
+
+**Disposition:** security gate stays OPEN. Prioritize a failing regression test for the no-safe-shot planner case, then implement a disabled/unavailable UI state; separately test library-cap behavior, HTML-escaping payloads and CSP with a real browser. No code changes were made during this review.
