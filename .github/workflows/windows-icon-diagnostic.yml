@@ -1,0 +1,87 @@
+name: Windows Shell icon diagnostic
+on:
+  push:
+    branches: [diagnostics/windows-icon-v130]
+    paths: [.github/workflows/windows-icon-diagnostic.yml]
+permissions:
+  contents: read
+jobs:
+  icon:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - name: Download exact published beta
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = Join-Path $PWD 'WoTVisionLab-1.3-win64.zip'
+          Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/Poule777/WoT-Vision-Lab/releases/download/v1.3.0-beta/WoTVisionLab-1.3-win64.zip' -OutFile $zip
+          if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne '086327d13e5b59f24634fb6efc050b111357333dc5041208a756773a54c9c8a7') { throw 'Published archive hash mismatch' }
+          Expand-Archive -LiteralPath $zip -DestinationPath 'review'
+      - name: Extract Windows small and large icons from the published EXE
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Add-Type -AssemblyName System.Drawing
+          Add-Type -TypeDefinition @'
+          using System;
+          using System.Runtime.InteropServices;
+          public static class NativeIcon {
+              [StructLayout(LayoutKind.Sequential, CharSet=CharSet.Unicode)]
+              public struct FILEINFO {
+                  public IntPtr hIcon;
+                  public int iIcon;
+                  public uint attributes;
+                  [MarshalAs(UnmanagedType.ByValTStr, SizeConst=260)] public string displayName;
+                  [MarshalAs(UnmanagedType.ByValTStr, SizeConst=80)] public string typeName;
+              }
+              [DllImport("shell32.dll", CharSet=CharSet.Unicode, ExactSpelling=true)]
+              public static extern IntPtr SHGetFileInfoW(string path,uint attrs,out FILEINFO info,uint cb,uint flags);
+              [DllImport("shell32.dll", CharSet=CharSet.Unicode, ExactSpelling=true)]
+              public static extern uint ExtractIconExW(string path,int index,out IntPtr large,out IntPtr small,uint count);
+              [DllImport("user32.dll")]
+              public static extern bool DestroyIcon(IntPtr h);
+              [DllImport("ole32.dll")]
+              public static extern int CoInitializeEx(IntPtr reserved,uint flags);
+              [DllImport("ole32.dll")]
+              public static extern void CoUninitialize();
+          }
+          '@
+          $exe = (Resolve-Path 'review/WoTVisionLab/WoTVisionLab.exe').Path
+          New-Item -ItemType Directory -Path 'icons' | Out-Null
+          function Save-Icon([IntPtr]$Handle,[string]$Name) {
+            if ($Handle -eq [IntPtr]::Zero) { throw "Empty icon handle: $Name" }
+            $icon = $null
+            $bitmap = $null
+            try {
+              $icon = [System.Drawing.Icon]::FromHandle($Handle)
+              $bitmap = $icon.ToBitmap()
+              $bitmap.Save((Join-Path $PWD "icons/$Name.png"),[System.Drawing.Imaging.ImageFormat]::Png)
+              Write-Host "$Name : $($bitmap.Width)x$($bitmap.Height)"
+            } finally {
+              if ($bitmap) { $bitmap.Dispose() }
+              if ($icon) { $icon.Dispose() }
+              [void][NativeIcon]::DestroyIcon($Handle)
+            }
+          }
+          $hr = [NativeIcon]::CoInitializeEx([IntPtr]::Zero,2)
+          if ($hr -lt 0 -and $hr -ne -2147417850) { throw "COM init failed: $hr" }
+          try {
+            foreach ($pair in @(@(0x101,'shell-small'),@(0x100,'shell-large'))) {
+              $info = New-Object NativeIcon+FILEINFO
+              $result = [NativeIcon]::SHGetFileInfoW($exe,0,[ref]$info,[Runtime.InteropServices.Marshal]::SizeOf($info),[uint32]$pair[0])
+              if ($result -eq [IntPtr]::Zero) { throw "Shell extraction failed: $($pair[1])" }
+              Save-Icon $info.hIcon $pair[1]
+            }
+            $large=[IntPtr]::Zero; $small=[IntPtr]::Zero
+            $count=[NativeIcon]::ExtractIconExW($exe,0,[ref]$large,[ref]$small,1)
+            if ($count -ne 1) { throw "Unexpected group count: $count" }
+            Save-Icon $small 'resource-small'
+            Save-Icon $large 'resource-large'
+          } finally { if ($hr -ge 0) { [NativeIcon]::CoUninitialize() } }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-extracted-icons
+          path: icons/*.png
+          if-no-files-found: error
+          retention-days: 7
