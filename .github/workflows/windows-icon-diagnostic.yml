@@ -58,6 +58,7 @@ jobs:
               $bitmap = $icon.ToBitmap()
               $bitmap.Save((Join-Path $PWD "icons/$Name.png"),[System.Drawing.Imaging.ImageFormat]::Png)
               Write-Host "$Name : $($bitmap.Width)x$($bitmap.Height)"
+              Write-Host ("PNG_" + $Name + "=" + [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $PWD "icons/$Name.png"))))
             } finally {
               if ($bitmap) { $bitmap.Dispose() }
               if ($icon) { $icon.Dispose() }
@@ -75,7 +76,7 @@ jobs:
             }
             $large=[IntPtr]::Zero; $small=[IntPtr]::Zero
             $count=[NativeIcon]::ExtractIconExW($exe,0,[ref]$large,[ref]$small,1)
-            if ($count -ne 1) { throw "Unexpected group count: $count" }
+            if ($count -eq 0 -or $count -eq [uint32]::MaxValue) { throw "Icon extraction failed: $count" }
             Save-Icon $small 'resource-small'
             Save-Icon $large 'resource-large'
           } finally { if ($hr -ge 0) { [NativeIcon]::CoUninitialize() } }
