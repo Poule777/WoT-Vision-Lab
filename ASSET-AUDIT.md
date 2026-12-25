@@ -33,3 +33,16 @@
 - Exo 2 license reference: https://fontsource.org/fonts/exo-2/about — OFL 1.1.
 
 **Scope of verification:** these sources support the relevant distribution models, not byte-for-byte provenance of the bundled font binaries, SVG paths, or ICO. No public release is authorized by this audit.
+
+## Asset-by-asset evidence and outstanding checks
+
+**Inspection method:** inspected the repository's text sources and notices using GitHub's connected repository API. This is not a byte-for-byte comparison against upstream font/icon release packages; GitHub's text-file API did not expose binary WOFF2/ICO contents in this inspection.
+
+1. **SVG symbols:** `app/symbols.inc` contains icon path data including `i-ScanEye`, `i-LocateFixed`, `i-Crosshair`, and `i-Radar`. The repository includes the Lucide ISC and Feather MIT text. **Pending:** compare each symbol's geometry and attribution against a pinned upstream Lucide version; identify any custom symbols explicitly. License text alone does not establish every path's origin.
+2. **Exo 2:** `notices/Exo2.txt` contains OFL 1.1 and Exo 2 attribution. **Pending:** record exact upstream WOFF2 release URL, file hashes, any modifications/subsetting, and reserved-name compliance.
+3. **Golos Text:** `notices/GolosText.txt` contains OFL 1.1 and Golos Text attribution. **Pending:** record exact upstream WOFF2 release URL, file hashes, any modifications/subsetting, and reserved-name compliance.
+4. **WebView2:** `notices/WebView2.txt` contains Microsoft copyright and BSD-style redistribution conditions. Build uses pinned Microsoft.Web.WebView2 1.0.3650.58. **Pending:** compare packaged loader bytes to the pinned NuGet package and retain the applicable SDK license text; official Microsoft deployment documentation supports shipping WebView2Loader.dll.
+5. **ICO:** maintainer attributes creation to ChatGPT. **Pending:** visual inspection for copied logos/trademarks and record original generation/source details if available. This remains a provenance statement, not independent proof of exclusive copyright.
+6. **Vehicle data and model:** `app/catalog.js` is an empty array, so third-party vehicle profiles are not included. **Pending:** audit source formulas and copied prose separately; model inspiration/attribution is not a blanket redistribution license.
+
+**Release gate:** until binary provenance and formula/text originality checks are complete, keep PR #1 Draft and do not create a release. CI checks package structure, not copyright ownership.
