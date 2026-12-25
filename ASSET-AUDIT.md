@@ -103,3 +103,22 @@ The maintainer uploaded `WoT-Vision-Lab-Windows-review.zip` from successful work
 The four bundled files have **variable-font** names (`*-cyrillic-wght-normal.woff2` and `*-latin-wght-normal.woff2`). Fontsource documents this naming scheme for its variable-font CDN: `https://cdn.jsdelivr.net/fontsource/fonts/{id}:vf@{version}/{subset}-{axes}-{style}.woff2`. See https://fontsource.org/docs/getting-started/cdn . The documented package names are `@fontsource-variable/exo-2` and `@fontsource-variable/golos-text`; the ordinary `fontsource/font-files/fonts/google/<family>/files` directory exposes static `400-normal`, etc. files and is **not an appropriate byte-for-byte comparison source for these variable WOFF2s**.
 
 **Proposed precise provenance comparison:** obtain the version-pinned variable-font package archives from npm or Fontsource CDN (do not use mutable `latest` as the final evidence); compare each of the four WOFF2 SHA-256 digests against the values already recorded above. Preserve package version, download URL and package license with the result. Until those comparisons are performed, retain the font-provenance blocker. No bundled font was changed in this investigation.
+
+## Four bundled WOFF2 files — exact upstream byte identity VERIFIED (2026-12-25)
+
+**Result: PASS for all four files.** The previous investigation's outstanding byte-comparison step is now complete, using a pinned upstream Git revision rather than a mutable package tag.
+
+Source: `fontsource/font-files`, commit `8de190c83953576306c164bbc6d797539ec11aed`, under `fonts/variable/{exo-2,golos-text}/files/`. GitHub's Contents API returns the upstream Git **blob SHA-1**. Independently read each WOFF2 from the uploaded release source ZIP and calculated its Git blob object ID as `SHA1("blob " + decimal_length + "\\0" + raw_bytes)`. **All four IDs and byte sizes match exactly**, which provides strong byte-for-byte provenance evidence without relying on filenames or internal font version strings alone.
+
+| Bundled file | Bytes | Local Git blob SHA-1 = upstream GitHub blob SHA-1 |
+| --- | ---: | --- |
+| `exo-2-cyrillic-wght-normal.woff2` | 19596 | `d9361e38e3dc2d4f1d1f42fd4ae4a75ee8ee43b6` |
+| `exo-2-latin-wght-normal.woff2` | 40896 | `45b55b2bfa2a543f21e636745757d4fc0d9a51c1` |
+| `golos-text-cyrillic-wght-normal.woff2` | 22032 | `f8fef0ceeb28062a19b7466a4b31b026d2542560` |
+| `golos-text-latin-wght-normal.woff2` | 37916 | `2d554c89c2a85c817c76a78c9cdf9d1995a61533` |
+
+Pinned upstream directory references:
+- https://github.com/fontsource/font-files/tree/8de190c83953576306c164bbc6d797539ec11aed/fonts/variable/exo-2/files
+- https://github.com/fontsource/font-files/tree/8de190c83953576306c164bbc6d797539ec11aed/fonts/variable/golos-text/files
+
+**Conclusion:** the four shipped WOFF2 binaries are exact copies of the corresponding Fontsource variable-font repository blobs at the pinned revision. The respective SIL OFL 1.1 notices are bundled. Font file provenance blocker can be marked resolved; this is not a legal opinion on the project's other assets.
