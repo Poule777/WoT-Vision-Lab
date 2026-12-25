@@ -8,7 +8,7 @@
 - [x] Third-party 1,048-vehicle catalog excluded from public code.
 - [x] Maintainer confirmed Windows EXE launch and functionality.
 - [x] GitHub Actions #20 passed on commit `c29e02f8154a43ed2dcfada308b0624f1e734928` (2026-12-25), including automated release ZIP SHA-256, ZIP CRC, path safety, notice, catalog and x64 PE-header checks.
-- [x] Windows and source ZIP include LICENSE and four third-party notices.
+- [x] Earlier CI #20 Windows and source ZIP included LICENSE and the then-existing four third-party notices; a new WebView2 third-party notice has since been added and needs a fresh CI archive check.
 - [x] CI now generates SHA-256 for **both** ZIPs and checks archive contents.
 - [x] Microsoft documents shipping WebView2Loader.dll with native Windows apps; upstream Lucide/Feather, Exo 2, and Golos Text license families identified.
 - [x] Asset audit included in source ZIP.
@@ -20,9 +20,10 @@
 - [x] Visually inspect the reported ChatGPT-generated ICO: no obvious Wargaming wordmark was seen; 7 icon sizes parsed. This is **not** trademark clearance.
 - [ ] Preserve a verifiable generation record or replace the icon if its provenance is disputed.
 - [x] **WebView2 binary provenance:** maintainer independently downloaded official Microsoft.Web.WebView2 1.0.3650.58 from NuGet; package SHA-256 `911A472128C82AC8BAA0C486C23342CC9DD6E7DC50D754E676726642CA065C60` matched the build pin, and extracted `build/native/x64/WebView2Loader.dll` SHA-256 `8427B1FC58EC707813E5C0A51EB5D69397BB333250A7B891BE4D3B123F1E0F1C` matched the clean CI DLL exactly (maintainer PowerShell output, 2026-12-25).
-- [x] Inspect pinned NuGet SDK license metadata and license body: maintainer verified hash-pinned 1.0.3650.58 package contains `LICENSE.txt` (1487 bytes), `NOTICE.txt` (3894 bytes), and `.nuspec` with `<license type="file">LICENSE.txt</license>`. The `LICENSE.txt` text matches the existing `notices/WebView2.txt` in substance; a byte-for-byte comparison is still pending.
+- [x] Inspect pinned NuGet SDK license metadata and license body: maintainer verified hash-pinned 1.0.3650.58 package contains `LICENSE.txt` (1487 bytes), `NOTICE.txt` (3894 bytes), and `.nuspec` with `<license type="file">LICENSE.txt</license>`. The original `LICENSE.txt` and `notices/WebView2.txt` were compared byte-for-byte by the maintainer: **PASS** (1487 bytes each).
 - [x] Add `notices/WebView2-ThirdParty.txt` containing the supplied NuGet NOTICE text, including ANTLR and StringTemplate notices; `build.py` already bundles `notices/*.txt` in Windows and source archives.
-- [ ] Compare the newly added notice byte-for-byte with `NOTICE.txt` from the pinned package (line wrapping was transcribed) and verify the rebuilt Windows/source ZIPs include both Microsoft notice files.
+- [x] Compare `notices/WebView2-ThirdParty.txt` byte-for-byte against original NuGet `NOTICE.txt`: **PASS**, 3894 bytes, SHA-256 `106423785C5B7EBA0A8E61D1837F2132E9C828E20AD530F565D981C1DF60DD90` on both sides, verified by maintainer PowerShell using immutable GitHub commit `5b9932bac1878a96d3c862a8fdb335ba2afd56d2` (2026-12-25).
+- [ ] Verify freshly rebuilt Windows/source ZIPs actually contain both Microsoft notice files, with matching bytes; earlier CI #20 predates the additional notice.
 - [ ] Review project formulas, source comments and documentation for potentially copied protected text/code or proprietary data. In particular, the `killRange` timing estimate attributed to iyouxin is a heuristic; review its origin and claims.
 - [ ] Obtain any needed legal review of custom restrictions and disclaimer; enforceability cannot be guaranteed.
 - [x] CI #20 automatically verifies the generated archives against the two-entry SHA256.txt.
