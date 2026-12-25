@@ -1,0 +1,37 @@
+# Release-readiness review — WoT Vision Lab v1.3 beta
+
+Date: 2026-12-25. Branch: `Poule777-patch-1`. This is a static repository review and recorded CI evidence, **not** a legal opinion, malware certification, gameplay validation, or authorization to publish.
+
+## Verified gates
+
+| Area | Result | Evidence |
+| --- | --- | --- |
+| Public data | PASS | `app/catalog.js` empty; model test checks absence of the 1,048-profile private catalog. |
+| Windows build | PASS at tested commit | GitHub Actions run `51803154598`, commit `df6ac324`; model tests, Windows x64 compile, ZIP CRC/paths/SHA, notices, PE-header checks passed. Subsequent commits were documentation only. |
+| WebView2 loader | PASS for tested bytes | NuGet package SHA-256 `911A472128C82AC8BAA0C486C23342CC9DD6E7DC50D754E676726642CA065C60`; x64 loader SHA-256 `8427B1FC58EC707813E5C0A51EB5D69397BB333250A7B891BE4D3B123F1E0F1C`. |
+| WebView2 notices | PASS | `LICENSE.txt` byte match 1,487 bytes; `NOTICE.txt` SHA-256 `106423785C5B7EBA0A8E61D1837F2132E9C828E20AD530F565D981C1DF60DD90`, 3,894 bytes; archive test checks the NOTICE in both ZIPs. |
+| Fonts | PASS for provenance | Four WOFF2 files byte-matched pinned Fontsource commit `8de190c83953576306c164bbc6d797539ec11aed`; SIL OFL notices included (see `ASSET-AUDIT.md`). |
+| SVG | **PASS: 70/70** | 52 exact matches at pinned Lucide commit `d12716834ef2abe45c351e72f023ab69b6738fe2`; 18 more exact matches at linked historical commits. Strict child-markup comparison with whitespace-only normalization; no geometry changes. ISC / Feather MIT notices retained. |
+
+## Model and code review
+
+- `app/model.js` defines `range(view,camo,bush,cvs,moving)` using a 50 m lower bound and 445 m upper spotting bound, foliage cap 80%, and CVS modifiers. The model's reference tests cover example matrices, caps, boundaries and foliage cases; these are **regression tests**, not an independent authoritative validation against game-server mechanics.
+- `killRange(velocity) = max(0, velocity/6 - 5)` is explicitly described in source and UI as an **empirical iyouxin estimate**, not a verified timing rule. `finisher()` does not change ordinary spotting calculations based on that estimate.
+- Source review located the iyouxin, Wargaming, spotter.gg and tanks.gg references in technical documentation and UI. No private tank-profile catalog is bundled. **No exhaustive external text/code similarity review was performed**; provenance of formula derivation and any copied expression remains open.
+- JSON import validates entries with size/count limits and reconstructed state; native WebView2 host disables web messages and host objects. Multiple HTML templates use `innerHTML`; a complete taint-flow review and malicious-input browser regression remain open. Static findings do **not** prove the absence of vulnerabilities.
+- App is explicitly unofficial and unaffiliated with Wargaming. The custom source-available noncommercial license is **not** OSI open source. Its enforceability and rights scope have not been independently reviewed by counsel.
+
+## Outstanding release gates
+
+1. **ICO provenance:** `native/vision.ico` has a maintainer-reported AI-generation origin and no obvious Wargaming wordmark, but the original generation evidence and independent trademark similarity clearance are missing. Obtain a generation record or replace with a newly documented original asset.
+2. **Model and documentation rights:** compare the implementation/explanatory text against primary sources for any protected expression, and confirm empirical assumptions and limitations are prominently disclosed. Do not imply the formula is official.
+3. **Security:** test hostile JSON input, all dynamic HTML sinks, CSP in built HTML, and native app on clean Windows. Existing tests do not cover these exhaustively.
+4. **Legal review:** custom license, rights to AI-assisted original contributions, and non-affiliation/branding; counsel if desired.
+5. **Final artifact verification:** independently download the latest review artifact and inspect nested ZIPs and hashes; re-run CI after any code/assets/build changes.
+6. **Explicit owner authorization:** do not merge PR #1 or create a public Release without a separate affirmative instruction.
+
+## Release decision
+
+**HOLD**, despite the now-complete SVG source attribution and passing technical CI. The remaining gates are **not** equivalent to known infringements or vulnerabilities; they are unverified claims that should not be silently marked PASS.
+
+For a low-risk review candidate, keep PR #1 Draft and continue distributing only through controlled GitHub Actions review artifacts until the outstanding issues are resolved.
