@@ -1,0 +1,101 @@
+name: Publish verified v1.3.0-beta (one time)
+on:
+  push:
+    branches: [release/publish-v1.3.0-beta]
+    paths: [.github/workflows/publish-v1.3.0-beta.yml]
+permissions: {}
+concurrency:
+  group: publish-v1.3.0-beta
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Poule777/WoT-Vision-Lab' && github.ref == 'refs/heads/release/publish-v1.3.0-beta'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Verify and publish exact reviewed artifacts
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=Poule777/WoT-Vision-Lab
+          tag=v1.3.0-beta
+          tested=d31c250768c40179cf32e08661baa3980fb7fb7d
+          tmp=$(mktemp -d)
+          cd "$tmp"
+
+          # Fail closed if either a release or a matching tag already exists.
+          gh api "repos/$repo/releases?per_page=100" | jq -e --arg tag "$tag" 'all(.[]; .tag_name != $tag)'
+          gh api "repos/$repo/git/matching-refs/tags/$tag" | jq -e --arg ref "refs/tags/$tag" 'all(.[]; .ref != $ref)'
+
+          # Download the exact reviewed CI artifact, not a fresh build.
+          gh run download 51812235469 --repo "$repo" --name WoT-Vision-Lab-Windows-review --dir .
+          cat > SHA256.txt <<'HASHES'
+          086327d13e5b59f24634fb6efc050b111357333dc5041208a756773a54c9c8a7  WoTVisionLab-1.3-win64.zip
+          530e50d65005e4320c2031ff0c1d536a88771c0ced6c3fa2a12239dc930362b0  WoTVisionLab-1.3-source.zip
+          HASHES
+          sha256sum --check SHA256.txt
+          cat > RELEASE-NOTES.md <<'NOTES'
+          # WoT Vision Lab v1.3.0-beta
+
+          Free, unofficial, bilingual (English/Russian) educational calculator for exploring World of Tanks PC spotting and concealment scenarios.
+
+          ## Features
+          - Manual vehicle statistics, two-way spotting estimates, movement, firing, foliage, cover and equipment modifiers.
+          - Interactive range diagram, comparison views, shot-distance planner and spotting-timer training.
+          - Local saved-build library with JSON import/export, recovery of unreadable original storage and protection against conflicting writes by cooperating updated instances.
+          - Portable Windows x64 application and standalone HTML. Original geometric app icon and included third-party notices.
+
+          ## Installation
+          Extract the complete Windows ZIP; keep the EXE, HTML, DLL and notices together. Run the EXE (unsigned; Microsoft Edge WebView2 Runtime required) or open the standalone HTML. No administrator rights required.
+
+          Before upgrading, export your builds to JSON and close older versions. Compatibility with every legacy export is not established; retain original backups. If a storage conflict or safe-write failure occurs, export session changes before closing.
+
+          ## Limitations
+          - No bundled vehicle database. Enter vehicle statistics manually.
+          - No game-client integration, account access or game-server connection. Calculations and timing are estimates; they do not guarantee live-game outcomes. The finishing-shot estimate is empirical.
+          - Windows launch, ordinary persistence and a two-window conflict test were confirmed by the maintainer on one configuration. Automated model/storage regressions and archive checks passed. This is not comprehensive security, clean-machine or game-server validation.
+          - Not affiliated with or endorsed by Wargaming. Source is available under the custom noncommercial source-available license (not OSI open source); third-party assets retain their own terms.
+
+          ## Verification
+          Tested source: d31c250768c40179cf32e08661baa3980fb7fb7d
+          CI: https://github.com/Poule777/WoT-Vision-Lab/actions/runs/51812235469
+          Review: https://github.com/Poule777/WoT-Vision-Lab/pull/1
+
+          SHA-256:
+          - `WoTVisionLab-1.3-win64.zip`: `086327d13e5b59f24634fb6efc050b111357333dc5041208a756773a54c9c8a7`
+          - `WoTVisionLab-1.3-source.zip`: `530e50d65005e4320c2031ff0c1d536a88771c0ced6c3fa2a12239dc930362b0`
+
+          The second automated CodeRabbit review was waived by the maintainer; original review issues were addressed and regression checks passed. Full legal/branding clearance and security certification have not been established.
+          NOTES
+
+          # Upload to a draft first. Do not publish incomplete or mismatching assets.
+          gh release create "$tag" WoTVisionLab-1.3-win64.zip WoTVisionLab-1.3-source.zip SHA256.txt \
+            --repo "$repo" --target "$tested" --draft --prerelease --latest=false \
+            --title "WoT Vision Lab v1.3.0-beta" --notes-file RELEASE-NOTES.md
+          gh api "repos/$repo/releases?per_page=100" | jq -e --arg tag "$tag" '[.[] | select(.tag_name == $tag)] | if length == 1 then .[0] else error("Expected exactly one release") end' > draft.json
+          python3 - <<'VERIFY'
+          import hashlib, json
+          from pathlib import Path
+          r=json.loads(Path("draft.json").read_text())
+          assert r["draft"] and r["prerelease"]
+          assert r["target_commitish"]=="d31c250768c40179cf32e08661baa3980fb7fb7d"
+          names=["WoTVisionLab-1.3-win64.zip","WoTVisionLab-1.3-source.zip","SHA256.txt"]
+          assets={a["name"]:a for a in r["assets"]}
+          assert set(assets)==set(names) and len(r["assets"])==len(names)
+          for name in names:
+              data=Path(name).read_bytes()
+              assert assets[name]["state"]=="uploaded"
+              assert assets[name]["size"]==len(data)
+              assert assets[name]["digest"]=="sha256:"+hashlib.sha256(data).hexdigest()
+          print("Verified all three uploaded asset digests and sizes")
+          VERIFY
+          id=$(jq -er .id draft.json)
+          gh api --method PATCH "repos/$repo/releases/$id" -F draft=false -F prerelease=true -f make_latest=false > published.json
+          jq -e --arg tag "$tag" '.tag_name == $tag and .draft == false and .prerelease == true' published.json
+          gh api "repos/$repo/git/ref/tags/$tag" | jq -e --arg sha "$tested" '.object.type == "commit" and .object.sha == $sha'
+          jq -r .html_url published.json
