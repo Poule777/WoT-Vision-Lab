@@ -61,3 +61,14 @@ for (const d of [0, 50, 51, 445, 565]) {
 assert.equal(require('../app/model.js').killRange(0), 0);
 assert.equal(require('../app/model.js').killRange(1200), 195);
 console.log('PASS — boundary regression checks');
+
+// Planner invariants: blocked line of sight and highest possible spotting range.
+const {shotPlan}=require('../app/model.js');
+const blocked=initial();blocked.blocked=true;
+assert.deepEqual(shotPlan(blocked),{safe:[],solo:[],nearest:null,recommended:null});
+const maxSpot=initial();maxSpot.bushes=[];
+maxSpot.tanks[1].view=700;
+maxSpot.tanks[0].stationary=0;maxSpot.tanks[0].moving=0;
+maxSpot.tanks[0].stillShot=0;maxSpot.tanks[0].moveShot=0;
+assert.ok(shotPlan(maxSpot).recommended>=446,'a safe position exists beyond the 445m spotting cap');
+console.log('PASS — shot planner blocked and maximum-view boundary');
