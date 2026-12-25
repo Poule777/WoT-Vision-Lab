@@ -47,14 +47,21 @@ jobs:
                   names = z.namelist()
                   assert expected in names, f"Missing {expected} in {archive}"
                   assert b"Source-Available Noncommercial License" in z.read(expected)
-                  assert any("/notices/" in n for n in names), f"Missing third-party notices in {archive}"
+                  assert all(any(n.endswith('/notices/' + notice + '.txt') for n in names) for notice in ('Exo2', 'GolosText', 'Lucide', 'WebView2')), f"Missing required notices in {archive}"
                   assert not any("catalog" in n.lower() and n.endswith(".json") for n in names), f"Unexpected catalog JSON in {archive}"
+                  if 'source' in archive:
+                      assert 'WoTVisionLab-source/ASSET-AUDIT.md' in names, 'Missing source asset audit'
+                      assert z.read('WoTVisionLab-source/app/catalog.js').find(b'const catalog = []') >= 0, 'Catalog not empty'
                   print(f"Verified {archive}: license and notices present")
           '@ | python -
       - name: Compute SHA256
         shell: pwsh
         run: |
-          Get-FileHash dist/WoTVisionLab-1.3-win64.zip -Algorithm SHA256 | Format-List | Out-File dist/SHA256.txt
+          @('WoTVisionLab-1.3-win64.zip', 'WoTVisionLab-1.3-source.zip') | ForEach-Object {
+            $file = Join-Path 'dist' $_
+            $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $_"
+          } | Set-Content -Path dist/SHA256.txt -Encoding ascii
       - uses: actions/upload-artifact@v4
         with:
           name: WoT-Vision-Lab-Windows-review
