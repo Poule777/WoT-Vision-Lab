@@ -16,7 +16,7 @@
 ## Outstanding — actual release blockers
 
 - [x] **Exact bundled fonts verified:** all four WOFF2 files have byte-for-byte matching Git blob SHA-1 and sizes against pinned Fontsource `fontsource/font-files` revision `8de190c83953576306c164bbc6d797539ec11aed`; SIL OFL 1.1 notices included. See `ASSET-AUDIT.md`.
-- [ ] Verify the 70 SVG symbol definitions against a documented Lucide/Feather upstream version, and identify any custom icons.
+- [x] **SVG provenance PASS: all 70/70 symbols matched exact normalized SVG child markup** to pinned or historical Lucide commits, with commit-by-commit links for the 18 historical exceptions in `ASSET-AUDIT.md`. Existing ISC/Feather MIT notices retained; no UI geometry changed.
 - [x] Visually inspect the reported ChatGPT-generated ICO: no obvious Wargaming wordmark was seen; 7 icon sizes parsed. This is **not** trademark clearance.
 - [ ] Preserve a verifiable generation record or replace the icon if its provenance is disputed.
 - [x] **WebView2 binary provenance:** maintainer independently downloaded official Microsoft.Web.WebView2 1.0.3650.58 from NuGet; package SHA-256 `911A472128C82AC8BAA0C486C23342CC9DD6E7DC50D754E676726642CA065C60` matched the build pin, and extracted `build/native/x64/WebView2Loader.dll` SHA-256 `8427B1FC58EC707813E5C0A51EB5D69397BB333250A7B891BE4D3B123F1E0F1C` matched the clean CI DLL exactly (maintainer PowerShell output, 2026-12-25).
