@@ -1,25 +1,17 @@
-# WoT Vision Lab — public beta review (manual-input preview)
+# WoT Vision Lab — v1.3 beta review
 
-Free, standalone, unofficial World of Tanks PC spotting and concealment simulator. English/Russian interface.
+Unofficial, free Windows spotting/concealment calculator for World of Tanks PC, with English and Russian UI. **The repository is still a review candidate; no public release has been approved.**
 
-**This is a source/HTML review candidate, not a Windows executable release.** The third-party 1,048-vehicle catalog is intentionally excluded because redistribution rights have not been verified. Enter garage values manually.
+## Running and testing
+Windows review builds are produced by the GitHub Actions workflow. Download the review artifact, extract its inner Windows ZIP, then run `WoTVisionLab.exe` from the extracted folder. It uses Microsoft WebView2 Runtime. Alternatively, run `python pack.py out` and open `out/WoTVisionLab.html` in a browser.
 
-## Run locally
+Run `node test/model.cjs` for model tests. On December 25, 2026, the maintainer reported successful Windows launch and manual tests of calculations, manual input, language switching, and UI controls. The review artifact's inner ZIP SHA-256 matched the workflow-generated checksum. This is not a security certification or a claim of reproducible builds.
 
-Run `python pack.py out`, then open `out/WoTVisionLab.html` in a modern browser. No game client access or admin rights required.
+## Data and limitations
+The third-party 1,048-vehicle catalog was intentionally excluded because redistribution permission is unverified. Enter vehicle statistics manually. This is an estimate, not a precise simulation of server-side spotting checks. Crew effects, timing, and certain mechanics may be approximations.
 
-## Test
+## License
+Original contributions are offered under [WoT Vision Lab Source-Available Noncommercial License 1.0](LICENSE). This is **not an open-source license**: commercial use and public distribution of modified versions are restricted. Free, unmodified redistribution with notices and video/streaming/review coverage (including monetized video) are permitted as described in the license. Third-party components have separate licenses in `notices/`. The project remains under pre-release rights review.
 
-Run `node test/model.cjs`. This covers independent core visibility calculations and confirms the catalog is empty. Browser UI smoke testing and Windows EXE rebuilding are still required before a public release.
-
-## Limitations
-
-This is an unofficial estimate, not an exact simulation of server-side checks. Crew bonuses, timing and finishing-shot windows are approximations.
-
-## Provenance
-
-Initiated, directed and maintained by Poule777 with substantial AI assistance for implementation, design, calculations and documentation. No affiliation with Wargaming. Third-party notices are in `notices/`.
-
-## License status
-
-`LICENSE-PROPOSAL.md` is **not** an adopted license. Redistribution rights for all bundled assets and code must be verified before public publication. Do not publish this review candidate as a licensed release.
+## Provenance and affiliation
+Initiated, directed and maintained by Poule777 with substantial AI assistance for code, interface, calculations, and documentation. No claim of exclusive rights in uncopyrightable AI-generated material. Unofficial project; not affiliated with or endorsed by Wargaming.
