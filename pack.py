@@ -13,7 +13,7 @@ for filename in sorted((app/'fonts').glob('*.woff2')):
     encoded=base64.b64encode(filename.read_bytes()).decode()
     fonts+=f'@font-face{{font-family:{family};font-weight:400 900;src:url(data:font/woff2;base64,{encoded}) format("woff2");unicode-range:{coverage}}}\n'
 html=read('index.html').replace('/*FONTS*/',fonts).replace('<!--ICONS-->',read('symbols.inc'))
-for k,f in dict(STYLE='theme.css',DATA='catalog.js',MODEL='model.js',LANG='language.js',MAP='map.js',TOOLS='tools.js',UI='ui.js').items():
+for k,f in dict(STYLE='theme.css',DATA='catalog.js',MODEL='model.js',LANG='language.js',MAP='map.js',TOOLS='tools.js',STORAGE='storage.js',UI='ui.js').items():
     html=html.replace(f'/*{k}*/',read(f))
 for file in sorted((root/'notices').glob('*.txt')):
     html+='\n<!-- '+file.name+'\n'+file.read_text(encoding='utf-8').replace('--','- -')+' -->\n'

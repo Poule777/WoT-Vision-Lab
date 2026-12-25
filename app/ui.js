@@ -264,16 +264,29 @@ function validateEntry(e){
   });
   return {title:e.title,state:{tanks,bushes,distance:s.distance,blocked:s.blocked,retention:s.retention}};
 }
-function storeEntries(next){
+let saving=false;
+function storageWarning(){
+  if(buildStore.status==='unreadable')return L('Старые сборки не прочитаны и защищены от перезаписи. Новые изменения только в памяти; экспортируй JSON.','Old builds could not be read and are protected from overwrite. New changes are session-only; export JSON.');
+  if(buildStore.status==='conflict')return L('Коллекция изменена в другом окне. Изменения только в памяти; экспортируй JSON и перезапусти приложение.','The collection changed in another window. Changes are session-only; export JSON and restart the app.');
+  return L('Безопасная запись недоступна. Изменения только в памяти; экспортируй JSON.','Safe storage writes unavailable. Changes are session-only; export JSON.');
+}
+async function storeEntries(next){
   if(next.length>300){message(L('Максимум 300 сборок. Удали ненужные или экспортируй коллекцию.','Maximum 300 builds. Delete old builds or export the collection.'));return false}
-  try{localStorage.setItem(storageKey,JSON.stringify(next))}
-  catch{message(L('Хранилище недоступно. Сборка осталась в памяти до закрытия, выгрузи JSON.','Storage unavailable. Export your session as JSON before closing.'));entries=next;return false}
-  entries=next;return true;
+  if(saving){message(L('Подожди завершения записи.','Wait for the current write to finish.'));return false}
+  saving=true;
+  try{
+    const saved=await buildStore.commit(next);
+    entries=next;
+    if(!saved)message(storageWarning());
+    return saved;
+  }finally{saving=false}
 }
 function renderLibrary(){
   $('library').innerHTML=`<div class="line sectiontop"><h2>${L('Мои сборки','My builds')}</h2>
     <div class="options"><button data-act="import">${ic('FileUp')}${L('Импорт','Import')}</button>
-    <button data-act="export" ${entries.length?'':'disabled'}>${ic('FileDown')}${L('Экспорт JSON','Export JSON')}</button></div></div>
+    <button data-act="export" ${entries.length?'':'disabled'}>${ic('FileDown')}${L('Экспорт JSON','Export JSON')}</button>
+    ${buildStore.recovery!==null?`<button data-act="recovery">${L('Выгрузить исходные данные','Export original data')}</button>`:''}</div></div>
+    ${buildStore.status!=='ready'?`<p class="hint" role="status">${h(storageWarning())}</p>`:''}
     <p class="lead muted">${L('Здесь хранятся полные сценарии. Чтобы проверить оборудование в одинаковых условиях, открой «Сравнение».','This list stores complete scenarios. Use Compare to test equipment in identical conditions.')}</p>
     ${entries.length?`<div class="panel pane scroll"><table class="saves"><thead><tr><th>${L('Сценарий','Scenario')}</th><th>${L('Условия','Conditions')}</th><th>${L('Видишь ты','You spot')}</th><th>${L('Видит враг','Enemy spots')}</th><th>${L('Разница','Delta')}</th><th>${L('Действия','Actions')}</th></tr></thead>
     <tbody>${entries.map(({state:s,title},idx)=>{
@@ -304,18 +317,23 @@ function inputTitle(rename,scenario=state,prefix=''){
   input.focus();input.select();
   input.oninput=()=>$('commitTitle').disabled=!input.value.trim();
   input.onkeydown=e=>{if(e.key==='Enter')$('commitTitle').click()};
-  $('commitTitle').onclick=()=>{
+  const commit=$('commitTitle');
+  commit.onclick=async ()=>{
     const title=input.value.trim();if(!title)return;
+    if(saving&&!rename){message(L('Подожди завершения записи.','Wait for the current write to finish.'));return}
+    commit.disabled=true;
     if(rename){state.tanks[active].name=title;state.tanks[active].renamed=true}
-    else if(storeEntries([validateEntry({title,state:scenario}),...entries]))message(L('Сценарий сохранён','Scenario saved'));
-    modal.close();mount();
+    else if(await storeEntries([validateEntry({title,state:scenario}),...entries]))message(L('Сценарий сохранён','Scenario saved'));
+    if(modal.open&&$('commitTitle')===commit)modal.close();
+    mount();
   };
 }
-function exportJSON(){
+function downloadBuilds(text,name,type){
   const a=document.createElement('a');
-  const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,entries},null,2)],{type:'application/json'}));
-  a.href=url;a.download='VisionLab-builds.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  const url=URL.createObjectURL(new Blob([text],{type}));
+  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
+function exportJSON(){downloadBuilds(JSON.stringify({version:1,entries},null,2),'VisionLab-builds.json','application/json')}
 $('file').onchange=async e=>{
   const file=e.target.files[0];e.target.value='';if(!file)return;
   try{
@@ -327,7 +345,7 @@ $('file').onchange=async e=>{
       message(L('Недостаточно места: максимум 300 сборок. Удали старые сборки перед импортом.','Not enough space: maximum 300 builds. Delete old builds before importing.'));
       return;
     }
-    if(storeEntries([...valid,...entries]))message(L('Добавлено сборок · ','Builds added · ')+valid.length);
+    if(await storeEntries([...valid,...entries]))message(L('Добавлено сборок · ','Builds added · ')+valid.length);
     sync();
   }catch{message(L('Не удалось прочитать сборки. Нужен JSON из Vision Lab 1.x до 2 МБ.','Could not read builds. Use a Vision Lab 1.x JSON under 2 MB.'))}
 };
@@ -352,9 +370,12 @@ document.addEventListener('click',e=>{
   if(d.step)changeDistance(state.distance+Number(d.step));
   if(d.record!==undefined)choose(catalog[+d.record]);
   if(d.open!==undefined){state=structuredClone(entries[+d.open].state);mount();setPage('field')}
-  if(d.remove!==undefined)confirmAction(L('Удалить сборку?','Delete build?'),entries[+d.remove].title,L('Удалить','Delete'),()=>{
-    storeEntries(entries.filter((_,n)=>n!==+d.remove));sync();
-  });
+  if(d.remove!==undefined){
+    const selected=entries[+d.remove];
+    confirmAction(L('Удалить сборку?','Delete build?'),selected.title,L('Удалить','Delete'),async ()=>{
+      await storeEntries(entries.filter(e=>e!==selected));sync();
+    });
+  }
   switch(d.act){
     case 'close':modal.close();break;
     case 'pick':picker();break;
@@ -371,6 +392,7 @@ document.addEventListener('click',e=>{
     case 'rename':inputTitle(true);break;
     case 'reset':confirmAction(L('Восстановить пример?','Restore example?'),L('Несохранённые изменения будут потеряны. Сохранённые сборки останутся в списке.','Unsaved changes will be lost. Saved builds will remain available.'),L('Восстановить','Restore'),()=>{state=initial();mount();setPage('field')});break;
     case 'export':exportJSON();break;
+    case 'recovery':if(buildStore.recovery!==null)downloadBuilds(buildStore.recovery,'VisionLab-original-storage.txt','text/plain');break;
     case 'import':$('file').click();break;
   }
 });
@@ -395,10 +417,9 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&(e.target.dataset.stat||e.target.id==='distance'))e.target.blur();
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&!modal.open){e.preventDefault();saveCurrent()}
 });
-try{
-  const raw=localStorage.getItem(storageKey);
-  if(raw)entries=JSON.parse(raw).map(validateEntry);
-}catch{message(L('Локальные сборки не загружены. Можно сохранять их через экспорт JSON.','Local builds could not be loaded. Export as JSON to keep new builds.'))}
+const buildStore=openBuildStore(()=>localStorage,()=>navigator.locks,storageKey,validateEntry);
+entries=buildStore.entries;
+if(buildStore.status!=='ready')message(storageWarning());
 mount();
 new ResizeObserver(()=>{if(page==='field')drawMap(state,evaluate(state).seen)}).observe($('board'));
 document.fonts.ready.then(()=>{if(page==='field')drawMap(state,evaluate(state).seen)});

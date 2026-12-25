@@ -20,11 +20,15 @@ jobs:
       - uses: mlugg/setup-zig@v2
         with:
           version: '0.14.1'
-      - name: Check manual-only catalog and model tests
+      - name: Model tests
         shell: pwsh
-        run: |
-          node test/model.cjs
-          python -c "from pathlib import Path; s=Path('app/catalog.js').read_text(); assert 'const catalog = []' in s; assert len(s)<1000"
+        run: node test/model.cjs
+      - name: Storage regression tests
+        shell: pwsh
+        run: node test/storage.cjs
+      - name: Check manual-only catalog
+        shell: pwsh
+        run: python -c "from pathlib import Path; s=Path('app/catalog.js').read_text(); assert 'const catalog = []' in s; assert len(s)<1000"
       - name: Download pinned WebView2 SDK
         shell: pwsh
         run: |
