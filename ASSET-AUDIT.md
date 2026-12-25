@@ -75,3 +75,13 @@ The four files parse successfully as fonts. Their font name tables contain famil
 - The local source ZIP was scanned for third-party URL/brand references. The notable references occur in `app/model.js`, `app/tools.js`, `app/ui.js`, technical documentation and readmes; this scan does **not** establish that any code or wording is copied. It identifies the files requiring a human comparison with the cited iyouxin material.
 
 **Refined status:** font **license family and version consistency confirmed**; font **binary provenance remains open**. No release clearance implied.
+
+## Direct Lucide upstream geometry comparison (2026-12-25)
+
+Fetched upstream SVG definitions from `https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/` and compared visible element geometry with `app/symbols.inc` in the uploaded source ZIP:
+
+- `scan-eye`, `locate-fixed`, `crosshair`, `bookmark`: **exact same SVG element sequence and attributes**, ignoring serialization whitespace and SVG wrapper.
+- `radar`: same geometry with some upstream path commands expressed in normalized lower-case/relative form; **not byte-identical**. Geometry is consistent by inspection; this is not an automated path-equivalence proof.
+- `book-open`: **different geometry** between the embedded symbol and the currently served upstream `main` icon. This may reflect an older Lucide revision; do not claim an exact match without checking historical versions.
+
+**Important:** Upstream `main` is mutable and is not a pinned version. These checks verify a sample of six icons only, not all 70. The bundled Lucide ISC and Feather MIT notices remain present. A license permits modifications, so a geometric mismatch is not by itself a rights violation, but precise provenance remains open.
