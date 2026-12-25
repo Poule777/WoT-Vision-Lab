@@ -151,3 +151,40 @@ Pinned Lucide upstream at commit `d12716834ef2abe45c351e72f023ab69b6738fe2` (com
 - **1 unresolved upstream name:** `CircleHelp` (no `circle-help.svg` at this revision). It may have been renamed; no provenance assertion is made.
 
 This **supersedes the first-ten tally of six exact matches** above, which used a wrong automatic slug for `Grid2X2`. Seven of ten now match exactly at a pinned commit. Sixty additional embedded symbols and the three exceptions still require assessment. Exact matching is strong source evidence, not independent legal certification.
+
+## Global release gate: complete 70-icon comparison and static security inspection (2026-12-25)
+
+### 70 embedded SVG symbols — all enumerated and checked against pinned Lucide revision
+
+All 70 `<symbol id="i-*">` definitions in `app/symbols.inc` were enumerated. Each was looked up individually at pinned upstream commit `d12716834ef2abe45c351e72f023ab69b6738fe2`, using mechanical CamelCase-to-kebab-case conversion, except `Grid2X2` (corrected to `grid-2x2`). The comparison removed the upstream `<svg>` wrapper and normalized whitespace; it did not normalize equivalent SVG path geometry.
+
+| Outcome | Count | Interpretation |
+| --- | ---: | --- |
+| Exact normalized markup match | **49** | Strong evidence of matching Lucide source at the pinned commit |
+| Markup mismatch | **13** | Requires geometry or version review; not proof of a license violation |
+| Upstream URL 404 | **8** | Possibly renamed/deprecated icon or incorrect slug; source unresolved |
+| **Total** | **70** | Every embedded symbol was attempted |
+
+**13 differences:** `Radar`, `BookOpen`, `EyeOff`, `Trees`, `TreePine`, `Leaf`, `Mountain`, `Zap`, `Binoculars`, `CircleDot`, `Footprints`, `CircleCheck`, `Send`.
+
+**8 unresolved names:** `CircleHelp`, `Table2`, `Trash2`, `Settings2`, `Layers2`, `MousePointer2`, `ShieldAlert`, `OctagonAlert`.
+
+**Do not mark SVG provenance fully cleared yet.** The Lucide ISC and Feather MIT notices are present; the exact upstream revision for the 21 exceptions remains to be verified. These results supersede the earlier partial ten-icon audit. This is a strict text comparison; differences may be cosmetic or historical.
+
+### WebView2 loader packaging
+
+Microsoft's official deployment documentation explicitly instructs native Windows applications to distribute the architecture-matching `WebView2Loader.dll`: https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution . The build pins the NuGet SDK `Microsoft.Web.WebView2` version `1.0.3650.58` and an SDK archive SHA-256; `notices/WebView2.txt` includes the Microsoft copyright and three-condition BSD-style notice. This supports the packaging design and notice retention. **Still pending:** verify that this notice is identical to the license within that exact pinned NuGet archive, and compare the shipped DLL bytes to the pinned package's x64 loader. Do not confuse the loader with the separately installed WebView2 Runtime.
+
+### Source security and trust-boundary static review (partial, not penetration test)
+
+Reviewed the supplied source ZIP's `app/ui.js`, `app/model.js`, `app/tools.js`, `app/map.js` and `native/main.c` using targeted static search and source inspection. Findings:
+- Imported JSON is limited to 2 MB and at most 300 entries; each entry passes `validateEntry` with bounded strings, numeric ranges, known equipment keys and reconstructed objects.
+- `ui.js` defines `h()` to escape HTML-sensitive characters; library titles and vehicle names shown in the inspected HTML templates use `h()`. The application also uses `innerHTML` widely; a complete data-flow/XSS test of **every** template is still needed.
+- The native host explicitly disables `IsWebMessageEnabled` and `AreHostObjectsAllowed`. The inspected native path navigates to a local app page. This reduces bridge attack surface, but is not a sandbox certification.
+- No `eval(` or `new Function` found in the inspected JS files; no network fetch call found in the inspected app JS.
+- `killRange(velocity)=Math.max(0,velocity/6-5)` is explicitly labeled an empirical iyouxin timing estimate, **not** an authoritative server mechanic. Origin and scientific/gameplay validation are not independently established.
+- Security audit is **PARTIAL**. A malicious-import regression test, CSP check, Windows Defender/SmartScreen reputation test, dependency vulnerability review and clean-Windows smoke test remain outstanding.
+
+### Release decision
+
+**HOLD:** do not merge or publish. These findings improve audit coverage but do not establish complete third-party provenance, malware-free certification, mathematical accuracy or legal enforceability.
