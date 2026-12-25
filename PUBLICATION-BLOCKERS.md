@@ -7,7 +7,7 @@
 - [x] Custom source-available noncommercial LICENSE added; it is not GPL or OSI open source.
 - [x] Third-party 1,048-vehicle catalog excluded from public code.
 - [x] Maintainer confirmed Windows EXE launch and functionality.
-- [x] GitHub Actions passed on the latest reported commit `808c21a`.
+- [x] GitHub Actions #20 passed on commit `c29e02f8154a43ed2dcfada308b0624f1e734928` (2026-12-25), including automated release ZIP SHA-256, ZIP CRC, path safety, notice, catalog and x64 PE-header checks.
 - [x] Windows and source ZIP include LICENSE and four third-party notices.
 - [x] CI now generates SHA-256 for **both** ZIPs and checks archive contents.
 - [x] Microsoft documents shipping WebView2Loader.dll with native Windows apps; upstream Lucide/Feather, Exo 2, and Golos Text license families identified.
@@ -16,12 +16,12 @@
 ## Outstanding — actual release blockers
 
 - [ ] Verify **exact bundled font files**, not only font family license: record source release/version, WOFF2 SHA-256 and whether altered/subsetted.
-- [ ] Verify the 72 SVG symbol definitions against a documented Lucide/Feather upstream version, and identify any custom icons.
-- [ ] Visually inspect the ChatGPT-generated ICO for third-party marks; record the source/generation provenance as far as possible.
+- [ ] Verify the 70 SVG symbol definitions against a documented Lucide/Feather upstream version, and identify any custom icons.
+- [x] Visually inspect the reported ChatGPT-generated ICO: no obvious Wargaming wordmark was seen; 7 icon sizes parsed. This is **not** trademark clearance.\n- [ ] Preserve a verifiable generation record or replace the icon if its provenance is disputed.
 - [ ] Check WebView2 NuGet license text for pinned version and confirm redistribution notices remain in both archives.
 - [ ] Review project formulas, source comments and documentation for potentially copied protected text/code or proprietary data. In particular, the `killRange` timing estimate attributed to iyouxin is a heuristic; review its origin and claims.
 - [ ] Obtain any needed legal review of custom restrictions and disclaimer; enforceability cannot be guaranteed.
-- [ ] After provenance clearance, verify hashes of the **final** successful CI artifact against its two-entry SHA256.txt.
+- [x] CI #20 automatically verifies the generated archives against the two-entry SHA256.txt.\n- [ ] After any further changes, confirm the final CI run and inspect the published candidate artifacts.
 - [ ] Explicitly authorize merging PR #1 and creating a public GitHub Release.
 
 ## Workflow
