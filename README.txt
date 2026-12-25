@@ -1,5 +1,9 @@
 WoT Vision Lab 1.3   |   Windows x64   |   RU / EN   |   25.12.2026
 
+
+PRE-RELEASE REVIEW / ПРЕДВАРИТЕЛЬНАЯ ВЕРСИЯ
+This package is source-available under the custom noncommercial LICENSE; not GPL/open source. Commercial software use and public modified distributions are restricted; monetized videos, reviews and streams are permitted under LICENSE. Third-party notices apply independently. The 1,048-vehicle third-party catalog is excluded; use manual input. Windows launch and core UI were manually smoke-tested on 2026-12-25; no security or legal certification is claimed.
+
 1.3 · Расчёт экипажа / Crew estimates
 Для AMX 29 Bélier с базой 390 м проверь Разведку, Радиоперехват, Боевое
 братство и Крепкий кофе. С вентиляцией +6% расчёт даёт около 451 м,
