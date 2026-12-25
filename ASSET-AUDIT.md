@@ -85,3 +85,15 @@ Fetched upstream SVG definitions from `https://raw.githubusercontent.com/lucide-
 - `book-open`: **different geometry** between the embedded symbol and the currently served upstream `main` icon. This may reflect an older Lucide revision; do not claim an exact match without checking historical versions.
 
 **Important:** Upstream `main` is mutable and is not a pinned version. These checks verify a sample of six icons only, not all 70. The bundled Lucide ISC and Feather MIT notices remain present. A license permits modifications, so a geometric mismatch is not by itself a rights violation, but precise provenance remains open.
+
+## Final uploaded Actions #18 archive verification — 2026-12-25
+
+The maintainer uploaded `WoT-Vision-Lab-Windows-review.zip` from successful workflow run `51790551353` (commit `75d5430c891df75e294e57829d17057f5f9f0e56`). Independent local Python `zipfile` and SHA-256 inspection of the uploaded bytes established:
+
+- Outer artifact: exactly `WoTVisionLab-1.3-win64.zip`, `WoTVisionLab-1.3-source.zip`, and `SHA256.txt`; ZIP CRC verification passed.
+- Windows ZIP: SHA-256 `67bc4f23a778c0173f9ba26a719f661a844771f8cc149ed831cdcedf1a07c29d`, exactly matching the manifest; 9 entries, CRC verification passed.
+- Source ZIP: SHA-256 `011555d3ba0326d404025d6a0edaf4d8daf3a19ddedb7b33969df52472aff8ac`, exactly matching the manifest; 37 entries, CRC verification passed.
+- Source ZIP includes `LICENSE` and notices for Exo 2, Golos Text, Lucide, and WebView2. Its `node test/model.cjs` run passed, including the added boundary regression checks.
+- Workflow #18 was independently confirmed `completed/success` via GitHub Actions API, with the matching head SHA and an uploaded review artifact.
+
+**Meaning of PASS:** integrity of the exact uploaded archives, expected package contents, and the current model tests. This is **not** malware certification, a full GUI/Windows execution test on this exact artifact, or legal provenance clearance. Existing release blockers concerning asset provenance and license review remain in force. Do not merge or publish without final approval.
