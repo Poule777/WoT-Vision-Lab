@@ -15,7 +15,7 @@
 
 ## Outstanding — actual release blockers
 
-- [ ] Verify **exact bundled font files**, not only font family license: record source release/version, WOFF2 SHA-256 and whether altered/subsetted.
+- [x] **Exact bundled fonts verified:** all four WOFF2 files have byte-for-byte matching Git blob SHA-1 and sizes against pinned Fontsource `fontsource/font-files` revision `8de190c83953576306c164bbc6d797539ec11aed`; SIL OFL 1.1 notices included. See `ASSET-AUDIT.md`.
 - [ ] Verify the 70 SVG symbol definitions against a documented Lucide/Feather upstream version, and identify any custom icons.
 - [x] Visually inspect the reported ChatGPT-generated ICO: no obvious Wargaming wordmark was seen; 7 icon sizes parsed. This is **not** trademark clearance.\n- [ ] Preserve a verifiable generation record or replace the icon if its provenance is disputed.
 - [ ] Check WebView2 NuGet license text for pinned version and confirm redistribution notices remain in both archives.
