@@ -200,3 +200,21 @@ The maintainer ran a read-only PowerShell comparison against the official NuGet 
 - Clean CI DLL SHA-256: `8427b1fc58ec707813e5c0a51eb5d69397bb333250a7b891be4d3b123f1e0f1c` — **PASS**, identical to upstream.
 
 **Scope:** these values were supplied as actual PowerShell output by the maintainer. They establish binary identity of the tested CI loader with the DLL inside the hash-pinned NuGet archive, not the provenance of other artifacts. The applicable NuGet SDK license text and completeness of final redistribution notices remain a separate release gate. Earlier sections that describe the DLL byte comparison as pending are superseded by this entry.
+
+
+## SVG upstream filename resolution follow-up (2026-12-25)
+
+Queried the pinned Lucide commit `d12716834ef2abe45c351e72f023ab69b6738fe2` directly through the GitHub connector, checking the paths `icons/<slug>.svg`. Results for the previously unresolved filenames:
+
+| Embedded symbol | Candidate upstream path | Fetch result | Interpretation |
+| --- | --- | --- | --- |
+| `CircleHelp` | `circle-question-mark.svg` | HTTP success | Renamed candidate exists; embedded geometry not yet compared |
+| `Table2` | `table-2.svg` | HTTP success | Earlier 404 report for this slug is not reproducible; geometry not yet compared |
+| `Trash2` | `trash-2.svg` | 404 | Historical or alternate icon remains unresolved |
+| `Settings2` | `settings-2.svg` | HTTP success | Earlier 404 report for this slug is not reproducible; geometry not yet compared |
+| `Layers2` | `layers-2.svg` | HTTP success | Earlier 404 report for this slug is not reproducible; geometry not yet compared |
+| `MousePointer2` | `mouse-pointer-2.svg` | HTTP success | Earlier 404 report for this slug is not reproducible; geometry not yet compared |
+| `ShieldAlert` | `shield-alert.svg` | 404 | Historical or alternate icon remains unresolved |
+| `OctagonAlert` | `octagon-alert.svg` | 404 | Historical or alternate icon remains unresolved |
+
+**Important:** these are upstream *path existence* checks, not geometry matches. Five previously unresolved names now have a retrievable upstream candidate; three remain unresolved. The original 49 exact / 13 different / 8 missing result remains the last completed geometry-comparison tally and should not be silently recalculated from these fetches. Before marking SVG provenance PASS, compare all 21 exception symbol bodies against candidate or historical pinned sources and record a reproducible result.
