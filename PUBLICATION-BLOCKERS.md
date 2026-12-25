@@ -1,6 +1,6 @@
 # Publication gate — 2026-12-25
 
-**Decision: HOLD public Release and merge.** The build is technically validated, but this is not yet a complete provenance clearance.
+**Decision: HOLD public Release and merge.** Build and 70/70 SVG provenance are validated, but ICO origin, formula/text rights, security coverage and final approval remain outstanding. See `RELEASE-READINESS.md`.
 
 ## Completed
 
@@ -24,7 +24,7 @@
 - [x] Add `notices/WebView2-ThirdParty.txt` containing the supplied NuGet NOTICE text, including ANTLR and StringTemplate notices; `build.py` already bundles `notices/*.txt` in Windows and source archives.
 - [x] Compare `notices/WebView2-ThirdParty.txt` byte-for-byte against original NuGet `NOTICE.txt`: **PASS**, 3894 bytes, SHA-256 `106423785C5B7EBA0A8E61D1837F2132E9C828E20AD530F565D981C1DF60DD90` on both sides, verified by maintainer PowerShell using immutable GitHub commit `5b9932bac1878a96d3c862a8fdb335ba2afd56d2` (2026-12-25).
 - [x] **Fresh CI Windows/source ZIP notice gate PASS:** GitHub Actions run `51803154598` on commit `df6ac324336fe309db8c332ffb9192d542064148` completed successfully (2026-12-25), artifact `17854847726`. Updated `test/archive.py` requires `WebView2-ThirdParty.txt` in **both** archives and verifies its SHA-256 matches the original NuGet `NOTICE.txt`; Git checkout preserves LF via `.gitattributes`. CI log confirms `python test/archive.py dist` PASS. Artifact itself has not been independently downloaded and re-examined.
-- [ ] Review project formulas, source comments and documentation for potentially copied protected text/code or proprietary data. In particular, the `killRange` timing estimate attributed to iyouxin is a heuristic; review its origin and claims.
+- [ ] **Formula/text review PARTIAL:** audited `app/model.js`, relevant `app/tools.js` UI text, `docs/TECHNICAL.md`, and references. `killRange(v)=max(0,v/6-5)` is consistently marked as an empirical iyouxin estimate and not used in ordinary spotting checks; the private catalog is excluded. Independent external code/text similarity review and confirmation of the estimate's source remain pending. See `RELEASE-READINESS.md`.
 - [ ] Obtain any needed legal review of custom restrictions and disclaimer; enforceability cannot be guaranteed.
 - [x] CI #20 automatically verifies the generated archives against the two-entry SHA256.txt.
 - [ ] After any further changes, confirm the final CI run and inspect the candidate artifacts (latest observed run `51803154598` succeeded; independent downloaded-artifact inspection still pending).
