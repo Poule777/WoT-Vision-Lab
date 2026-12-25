@@ -218,3 +218,20 @@ Queried the pinned Lucide commit `d12716834ef2abe45c351e72f023ab69b6738fe2` dire
 | `OctagonAlert` | `octagon-alert.svg` | 404 | Historical or alternate icon remains unresolved |
 
 **Important:** these are upstream *path existence* checks, not geometry matches. Five previously unresolved names now have a retrievable upstream candidate; three remain unresolved. The original 49 exact / 13 different / 8 missing result remains the last completed geometry-comparison tally and should not be silently recalculated from these fetches. Before marking SVG provenance PASS, compare all 21 exception symbol bodies against candidate or historical pinned sources and record a reproducible result.
+
+
+## Five recovered SVG candidates: strict geometry-markup comparison (2026-12-25)
+
+Fetched the five upstream candidate SVG files at the **same pinned Lucide revision** `d12716834ef2abe45c351e72f023ab69b6738fe2` and compared each `<svg>` child body against its embedded `<symbol>` child body in `app/symbols.inc`. The comparison removes the outer wrapper, normalizes inter-tag whitespace and spaces before `/>`, and compares the resulting markup string; it does not interpret SVG path geometry.
+
+| Embedded symbol | Upstream filename | Strict normalized body comparison |
+| --- | --- | --- |
+| `CircleHelp` | `circle-question-mark.svg` | **DIFFERENT**: question-mark path commands differ |
+| `Table2` | `table-2.svg` | **DIFFERENT**: embedded single path versus upstream paths and rectangle |
+| `Settings2` | `settings-2.svg` | **EXACT** |
+| `Layers2` | `layers-2.svg` | **EXACT** |
+| `MousePointer2` | `mouse-pointer-2.svg` | **DIFFERENT**: pointer path commands differ |
+
+This newly verifies **two additional exact matches** previously classified as 404, giving **at least 51 strict exact matches out of 70** when combined with the previously documented 49, subject to the original comparison's consistency. It leaves **19 symbols not yet proven identical** at this revision: the prior 13 markup mismatches, the three differing recovered candidates, and three unresolved historical names (`Trash2`, `ShieldAlert`, `OctagonAlert`). The other recovered candidates are not presumed equivalent. A mismatch does not by itself establish unlicensed use: historical revisions and permitted modifications require separate review.
+
+**Status: SVG provenance PARTIAL; release gate remains HOLD.**
