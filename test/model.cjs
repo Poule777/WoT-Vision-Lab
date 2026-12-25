@@ -34,3 +34,30 @@ eq(range(456,0,80,2,false).cover,64);
 
 const db=require("../app/catalog.js");assert.equal(db.length,0,"public preview must not include third-party profiles");
 console.log("PASS — manual-input visibility model and no bundled catalog");
+
+
+// Boundary regression checks: spotting caps, foliage caps and CVS effects.
+for (const view of [50, 445, 600]) {
+  eq(range(view, 100, 80, 0, false).limit, 50);
+  eq(range(view, 0, 0, 0, false).limit, Math.min(view, 445));
+}
+for (const bush of [80, 100, 500]) {
+  eq(range(456, 0, bush, 0, false).cover, 80);
+}
+for (const cvs of [0, 1, 2]) {
+  const still = range(456, 40, 50, cvs, false);
+  const moving = range(456, 40, 50, cvs, true);
+  assert.ok(still.limit >= 50 && still.limit <= 445);
+  assert.ok(moving.limit >= 50 && moving.limit <= 445);
+  assert.ok(moving.limit >= still.limit, `CVS tier ${cvs}: moving should not improve camouflage`);
+}
+for (const d of [0, 50, 51, 445, 565]) {
+  const state = initial();
+  state.distance = d;
+  state.blocked = true;
+  assert.equal(evaluate(state).seen[0].visible, d <= 50);
+  assert.equal(evaluate(state).seen[1].visible, d <= 50);
+}
+assert.equal(require('../app/model.js').killRange(0), 0);
+assert.equal(require('../app/model.js').killRange(1200), 195);
+console.log('PASS — boundary regression checks');
