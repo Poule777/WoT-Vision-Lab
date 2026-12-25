@@ -1,0 +1,2 @@
+# Preserve the byte-exact upstream NuGet NOTICE on Windows CI checkouts.
+/notices/WebView2-ThirdParty.txt text eol=lf

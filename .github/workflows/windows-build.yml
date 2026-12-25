@@ -1,0 +1,79 @@
+name: Windows build (review only)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: '0.14.1'
+      - name: Model tests
+        shell: pwsh
+        run: node test/model.cjs
+      - name: Storage regression tests
+        shell: pwsh
+        run: node test/storage.cjs
+      - name: Check manual-only catalog
+        shell: pwsh
+        run: python -c "from pathlib import Path; s=Path('app/catalog.js').read_text(); assert 'const catalog = []' in s; assert len(s)<1000"
+      - name: Download pinned WebView2 SDK
+        shell: pwsh
+        run: |
+          $url = 'https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2/1.0.3650.58'
+          Invoke-WebRequest -Uri $url -OutFile webview2.nupkg
+      - name: Compile Windows x64 package
+        shell: pwsh
+        run: python build.py dist webview2.nupkg
+      - name: Verify license in both release archives
+        shell: pwsh
+        run: |
+          @'
+          from pathlib import Path
+          import zipfile
+          for archive, expected in [
+              ("dist/WoTVisionLab-1.3-win64.zip", "WoTVisionLab/LICENSE"),
+              ("dist/WoTVisionLab-1.3-source.zip", "WoTVisionLab-source/LICENSE"),
+          ]:
+              with zipfile.ZipFile(archive) as z:
+                  names = z.namelist()
+                  assert expected in names, f"Missing {expected} in {archive}"
+                  assert b"Source-Available Noncommercial License" in z.read(expected)
+                  assert all(any(n.endswith('/notices/' + notice + '.txt') for n in names) for notice in ('Exo2', 'GolosText', 'Lucide', 'WebView2')), f"Missing required notices in {archive}"
+                  assert not any("catalog" in n.lower() and n.endswith(".json") for n in names), f"Unexpected catalog JSON in {archive}"
+                  if 'source' in archive:
+                      assert 'WoTVisionLab-source/ASSET-AUDIT.md' in names, 'Missing source asset audit'
+                      assert z.read('WoTVisionLab-source/app/catalog.js').find(b'const catalog = []') >= 0, 'Catalog not empty'
+                  print(f"Verified {archive}: license and notices present")
+          '@ | python -
+      - name: Compute SHA256
+        shell: pwsh
+        run: |
+          @('WoTVisionLab-1.3-win64.zip', 'WoTVisionLab-1.3-source.zip') | ForEach-Object {
+            $file = Join-Path 'dist' $_
+            $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $_"
+          } | Set-Content -Path dist/SHA256.txt -Encoding ascii
+      - name: Independently verify release archives and x64 binaries
+        shell: pwsh
+        run: python test/archive.py dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WoT-Vision-Lab-Windows-review
+          path: |
+            dist/WoTVisionLab-1.3-win64.zip
+            dist/WoTVisionLab-1.3-source.zip
+            dist/SHA256.txt
+          retention-days: 14
