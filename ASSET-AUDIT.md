@@ -265,3 +265,15 @@ At pinned Lucide commit `d12716834ef2abe45c351e72f023ab69b6738fe2`, the old embe
 The other two previously unresolved names `ShieldAlert` and `OctagonAlert` still lack an exact source candidate: the pinned upstream paths `shield-alert.svg`, `shield-exclamation.svg`, `octagon-alert.svg`, and `octagon-exclamation.svg` returned 404. Do not infer that those symbols are unlicensed; historical/alternate names require more research.
 
 **Updated strict-match count: at least 52/70; remaining 18 not proven identical** (16 previously differing candidates and 2 unresolved names). Prior 51/70 count is superseded by this result. Release gate remains HOLD.
+
+
+## SVG compound-symbol structural attribution (2026-12-25)
+
+At pinned Lucide commit `d12716834ef2abe45c351e72f023ab69b6738fe2`, direct upstream filenames `shield-alert.svg` and `octagon-alert.svg` and the candidate exclamation filenames returned 404. Inspected the actual embedded definitions and upstream base shapes:
+
+- `i-ShieldAlert`: first SVG path is **textually identical** to the first path of pinned `icons/shield-check.svg` and `icons/shield-x.svg`. Its other two paths (`M12 8v4` and `M12 16h.01`) draw the warning exclamation. **Provenance: Lucide shield base geometry confirmed, warning-mark composition not independently traced.** This is not an exact upstream whole-icon match.
+- `i-OctagonAlert`: contains the two warning-mark paths `M12 16h.01` and `M12 8v4`, plus a closed octagonal outline. Pinned `icons/octagon.svg` uses an octagonal outline with a different command order/serialization. **Provenance: geometrically consistent with a warning-mark octagon composition, but no exact upstream whole-icon or byte match verified.**
+
+Source references: https://raw.githubusercontent.com/lucide-icons/lucide/d12716834ef2abe45c351e72f023ab69b6738fe2/icons/shield-check.svg and https://raw.githubusercontent.com/lucide-icons/lucide/d12716834ef2abe45c351e72f023ab69b6738fe2/icons/octagon.svg . The Lucide ISC notice permits modification; this evidence does not prove original authorship of the modifications or independently certify redistribution rights.
+
+**Tally unchanged:** 52 exact normalized matches, 18 not yet exact. These two are now **partially attributed** rather than completely unknown. No embedded SVG geometry was changed.
