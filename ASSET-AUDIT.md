@@ -256,3 +256,12 @@ Maintainer's read-only PowerShell compared original entries extracted from the S
 For `NOTICE.txt`, original NuGet and immutable GitHub commit `5b9932bac1878a96d3c862a8fdb335ba2afd56d2` each produced SHA-256 `106423785C5B7EBA0A8E61D1837F2132E9C828E20AD530F565D981C1DF60DD90`. The branch raw URL had previously served a stale 3902-byte file, so the successful check used the immutable commit URL. The NuGet archive SHA-256 was rechecked as `911A472128C82AC8BAA0C486C23342CC9DD6E7DC50D754E676726642CA065C60` before extraction.
 
 **Conclusion:** both WebView2 license/notice source-file comparisons **PASS**. This does **not** yet prove that a *new* final distributable ZIP contains the notices: rebuild and inspect both ZIPs after this commit. The earlier CI #20 artifact predates the added `WebView2-ThirdParty.txt`.
+
+
+## SVG historical-name resolution: Trash2 — EXACT (2026-12-25)
+
+At pinned Lucide commit `d12716834ef2abe45c351e72f023ab69b6738fe2`, the old embedded symbol name `i-Trash2` has no `icons/trash-2.svg` file, but the upstream `icons/trash.svg` exists. Retrieved both via the connected GitHub API and compared their SVG child markup, stripping only the outer `<svg>` / `<symbol>` wrappers and normalizing inter-element whitespace and `/>` spacing. **EXACT match**, including all five paths and their order. Pinned source: https://raw.githubusercontent.com/lucide-icons/lucide/d12716834ef2abe45c351e72f023ab69b6738fe2/icons/trash.svg . This is a renamed-path resolution, not a source modification.
+
+The other two previously unresolved names `ShieldAlert` and `OctagonAlert` still lack an exact source candidate: the pinned upstream paths `shield-alert.svg`, `shield-exclamation.svg`, `octagon-alert.svg`, and `octagon-exclamation.svg` returned 404. Do not infer that those symbols are unlicensed; historical/alternate names require more research.
+
+**Updated strict-match count: at least 52/70; remaining 18 not proven identical** (16 previously differing candidates and 2 unresolved names). Prior 51/70 count is superseded by this result. Release gate remains HOLD.
