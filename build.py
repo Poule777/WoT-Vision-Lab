@@ -28,5 +28,5 @@ with tempfile.TemporaryDirectory() as d:
 with zipfile.ZipFile(out/'WoTVisionLab-1.3-source.zip','w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
     for f in sorted(root.rglob('*')):
         rel=f.relative_to(root)
-        if f.is_file() and rel.parts[0] in {'app','test','native','notices','pack.py','build.py','README.md','README_RU.md','README.txt','LICENSE','spotting.mmd','CHANGELOG.md','CONTRIBUTING.md','DISCLAIMER.md','SECURITY.md','docs','BUILD-REVIEW.md','PUBLICATION-BLOCKERS.md'} and '__pycache__' not in rel.parts:
+        if f.is_file() and rel.parts[0] in {'app','test','native','notices','pack.py','build.py','README.md','README_RU.md','README.txt','LICENSE','spotting.mmd','CHANGELOG.md','CONTRIBUTING.md','DISCLAIMER.md','SECURITY.md','docs','BUILD-REVIEW.md','PUBLICATION-BLOCKERS.md','ASSET-AUDIT.md'} and '__pycache__' not in rel.parts:
             z.write(f,'WoTVisionLab-source/'+rel.as_posix())
