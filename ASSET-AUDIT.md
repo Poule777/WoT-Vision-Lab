@@ -188,3 +188,15 @@ Reviewed the supplied source ZIP's `app/ui.js`, `app/model.js`, `app/tools.js`, 
 ### Release decision
 
 **HOLD:** do not merge or publish. These findings improve audit coverage but do not establish complete third-party provenance, malware-free certification, mathematical accuracy or legal enforceability.
+
+
+## Verified WebView2 NuGet loader comparison — maintainer evidence (2026-12-25)
+
+The maintainer ran a read-only PowerShell comparison against the official NuGet flat-container URL for `Microsoft.Web.WebView2` version `1.0.3650.58`:
+
+- NuGet archive SHA-256: `911a472128c82ac8baa0c486c23342cc9dd6e7dc50d754e676726642ca065c60` — **PASS**, equal to the pin in `build.py`.
+- NuGet entry: `build/native/x64/WebView2Loader.dll`.
+- Extracted upstream DLL SHA-256: `8427b1fc58ec707813e5c0a51eb5d69397bb333250a7b891be4d3b123f1e0f1c`.
+- Clean CI DLL SHA-256: `8427b1fc58ec707813e5c0a51eb5d69397bb333250a7b891be4d3b123f1e0f1c` — **PASS**, identical to upstream.
+
+**Scope:** these values were supplied as actual PowerShell output by the maintainer. They establish binary identity of the tested CI loader with the DLL inside the hash-pinned NuGet archive, not the provenance of other artifacts. The applicable NuGet SDK license text and completeness of final redistribution notices remain a separate release gate. Earlier sections that describe the DLL byte comparison as pending are superseded by this entry.
