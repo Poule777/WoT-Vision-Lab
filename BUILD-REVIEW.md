@@ -1,9 +1,9 @@
 # Windows build review
 
-This workflow builds a **review artifact**, not a public GitHub Release. It does not prove the EXE is malware-free, signed, or functionally tested on Windows.
+The GitHub Actions workflow produces **review artifacts only**, not a public GitHub Release. It does not establish that the EXE is signed, malware-free, legally cleared, or reproducibly built.
 
-Run: GitHub repository → Actions → Windows build (review only) → Run workflow. Download the artifact when the job finishes. If it fails, inspect the failed step and fix before releasing.
+On 2026-12-25, the maintainer confirmed the inner Windows ZIP hash matched the workflow SHA256.txt and reported successful manual Windows smoke testing. This does not replace independent security and rights checks.
 
-Publication remains blocked pending final license selection, third-party redistribution checks, Windows runtime smoke testing and antivirus scanning. The manual-only preview intentionally has no vehicle catalog.
+Run `node test/model.cjs` for model checks. Build with `python build.py dist webview2.nupkg` after obtaining the pinned Microsoft WebView2 NuGet SDK. The SDK package SHA-256 is checked in `build.py`.
 
-The pinned Microsoft WebView2 NuGet package is checked against the SHA-256 hardcoded in build.py. If Microsoft removes or changes the package, the job fails closed.
+**Publication remains blocked** pending full asset provenance review, final license packaging, and fresh build/hash validation. The preview intentionally excludes the 1,048-vehicle third-party catalog.
