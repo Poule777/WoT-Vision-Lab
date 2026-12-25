@@ -122,3 +122,22 @@ Pinned upstream directory references:
 - https://github.com/fontsource/font-files/tree/8de190c83953576306c164bbc6d797539ec11aed/fonts/variable/golos-text/files
 
 **Conclusion:** the four shipped WOFF2 binaries are exact copies of the corresponding Fontsource variable-font repository blobs at the pinned revision. The respective SIL OFL 1.1 notices are bundled. Font file provenance blocker can be marked resolved; this is not a legal opinion on the project's other assets.
+
+## Lucide SVG comparison — first ten symbols, exact normalized markup (2026-12-25)
+
+Compared the first ten embedded `<symbol>` bodies against the upstream Lucide `main/icons/*.svg` files. The comparison strips the SVG wrapper and normalizes inter-tag whitespace; it does **not** reinterpret or equate SVG path commands. This gives an exact source-markup match when successful.
+
+| Symbol | Result |
+| --- | --- |
+| `ScanEye` | exact normalized match |
+| `LocateFixed` | exact normalized match |
+| `Crosshair` | exact normalized match |
+| `Radar` | mismatch: current upstream SVG path command capitalization/serialization differs |
+| `Grid2X2` | upstream lookup by mechanically derived slug `grid2-x2` returned 404; naming must be checked |
+| `Bookmark` | exact normalized match |
+| `BookOpen` | mismatch: upstream current `main` has different path geometry; likely a revision difference but unproven |
+| `CircleHelp` | upstream lookup by mechanically derived slug `circle-help` returned 404; naming must be checked |
+| `RotateCcw` | exact normalized match |
+| `Save` | exact normalized match |
+
+**Evidence summary:** six exact matches, two differences, two unresolved upstream slug lookups. This is **not** an audit of all 70 symbols and does not supersede the Lucide ISC/Feather MIT notices. Upstream `main` is mutable; final evidence should pin a Lucide commit and use actual upstream icon slugs, then review all remaining symbols.
