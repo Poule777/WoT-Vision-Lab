@@ -141,3 +141,13 @@ Compared the first ten embedded `<symbol>` bodies against the upstream Lucide `m
 | `Save` | exact normalized match |
 
 **Evidence summary:** six exact matches, two differences, two unresolved upstream slug lookups. This is **not** an audit of all 70 symbols and does not supersede the Lucide ISC/Feather MIT notices. Upstream `main` is mutable; final evidence should pin a Lucide commit and use actual upstream icon slugs, then review all remaining symbols.
+
+## Pinned Lucide revision and corrected slug check (2026-12-25)
+
+Pinned Lucide upstream at commit `d12716834ef2abe45c351e72f023ab69b6738fe2` (committer date 2026-12-24). Rechecked the first ten SVG symbol bodies with whitespace-normalized exact markup comparison, using URLs of the form `https://raw.githubusercontent.com/lucide-icons/lucide/d12716834ef2abe45c351e72f023ab69b6738fe2/icons/<slug>.svg`.
+
+- **7 exact matches:** `ScanEye`, `LocateFixed`, `Crosshair`, `Grid2X2` (correct slug `grid-2x2`), `Bookmark`, `RotateCcw`, `Save`.
+- **2 differences:** `Radar` (SVG path representation), `BookOpen` (different geometry).
+- **1 unresolved upstream name:** `CircleHelp` (no `circle-help.svg` at this revision). It may have been renamed; no provenance assertion is made.
+
+This **supersedes the first-ten tally of six exact matches** above, which used a wrong automatic slug for `Grid2X2`. Seven of ten now match exactly at a pinned commit. Sixty additional embedded symbols and the three exceptions still require assessment. Exact matching is strong source evidence, not independent legal certification.
