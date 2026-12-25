@@ -23,11 +23,11 @@
 - [x] Inspect pinned NuGet SDK license metadata and license body: maintainer verified hash-pinned 1.0.3650.58 package contains `LICENSE.txt` (1487 bytes), `NOTICE.txt` (3894 bytes), and `.nuspec` with `<license type="file">LICENSE.txt</license>`. The original `LICENSE.txt` and `notices/WebView2.txt` were compared byte-for-byte by the maintainer: **PASS** (1487 bytes each).
 - [x] Add `notices/WebView2-ThirdParty.txt` containing the supplied NuGet NOTICE text, including ANTLR and StringTemplate notices; `build.py` already bundles `notices/*.txt` in Windows and source archives.
 - [x] Compare `notices/WebView2-ThirdParty.txt` byte-for-byte against original NuGet `NOTICE.txt`: **PASS**, 3894 bytes, SHA-256 `106423785C5B7EBA0A8E61D1837F2132E9C828E20AD530F565D981C1DF60DD90` on both sides, verified by maintainer PowerShell using immutable GitHub commit `5b9932bac1878a96d3c862a8fdb335ba2afd56d2` (2026-12-25).
-- [ ] CI run `51802218877` on commit `7b74137` **PASS** (Windows x64 build, model tests, ZIP CRC/path/hash checks); artifact `17855251349` created. However the CI notice assertion explicitly checks only `Exo2`, `GolosText`, `Lucide`, and `WebView2` and does **not** check `WebView2-ThirdParty`; inspect archive bytes or strengthen test before declaring the new notice verified.
+- [x] **Fresh CI Windows/source ZIP notice gate PASS:** GitHub Actions run `51803154598` on commit `df6ac324336fe309db8c332ffb9192d542064148` completed successfully (2026-12-25), artifact `17854847726`. Updated `test/archive.py` requires `WebView2-ThirdParty.txt` in **both** archives and verifies its SHA-256 matches the original NuGet `NOTICE.txt`; Git checkout preserves LF via `.gitattributes`. CI log confirms `python test/archive.py dist` PASS. Artifact itself has not been independently downloaded and re-examined.
 - [ ] Review project formulas, source comments and documentation for potentially copied protected text/code or proprietary data. In particular, the `killRange` timing estimate attributed to iyouxin is a heuristic; review its origin and claims.
 - [ ] Obtain any needed legal review of custom restrictions and disclaimer; enforceability cannot be guaranteed.
 - [x] CI #20 automatically verifies the generated archives against the two-entry SHA256.txt.
-- [ ] After any further changes, confirm the final CI run and inspect the candidate artifacts (latest observed run `51802218877` succeeded; final content verification pending).
+- [ ] After any further changes, confirm the final CI run and inspect the candidate artifacts (latest observed run `51803154598` succeeded; independent downloaded-artifact inspection still pending).
 - [ ] Explicitly authorize merging PR #1 and creating a public GitHub Release.
 
 ## Workflow
